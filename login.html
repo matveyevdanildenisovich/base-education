@@ -5,90 +5,257 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Вход — WOODLINE</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:#eef1f4;color:#243746;font:15px Arial,sans-serif}
-.card{width:min(420px,92vw);background:#fff;padding:34px;border-radius:18px;box-shadow:0 12px 40px #1b2d3a18}
+body{
+    margin:0;
+    min-height:100vh;
+    display:grid;
+    place-items:center;
+    background:#eef1f4;
+    color:#243746;
+    font:15px Arial,sans-serif;
+}
+.card{
+    width:min(420px,92vw);
+    background:#fff;
+    padding:34px;
+    border-radius:18px;
+    box-shadow:0 12px 40px #1b2d3a18;
+}
 h1{margin:0 0 8px;letter-spacing:2px}
 p{color:#687887;line-height:1.5}
-label{display:block;margin:18px 0 6px;font-weight:600}
-input{width:100%;padding:13px;border:1px solid #ccd5dc;border-radius:9px;font:inherit}
-button{width:100%;margin-top:22px;padding:14px;border:0;border-radius:9px;background:#243746;color:white;font-weight:700;cursor:pointer}
-#msg{min-height:24px;margin-top:14px;color:#a33}
+label{
+    display:block;
+    margin:18px 0 6px;
+    font-weight:600;
+}
+input{
+    width:100%;
+    padding:13px;
+    border:1px solid #ccd5dc;
+    border-radius:9px;
+    font:inherit;
+}
+button{
+    width:100%;
+    margin-top:22px;
+    padding:14px;
+    border:0;
+    border-radius:9px;
+    background:#243746;
+    color:white;
+    font-weight:700;
+    cursor:pointer;
+}
+button:disabled{opacity:.6;cursor:wait}
+#msg{
+    min-height:24px;
+    margin-top:14px;
+    color:#a33;
+    line-height:1.5;
+    overflow-wrap:anywhere;
+}
 .small{font-size:12px;color:#82909b}
 </style>
 </head>
+
 <body>
 
 <main class="card">
+
 <h1>WOODLINE</h1>
 <p>База знаний и обучение сотрудников</p>
 
 <form id="loginForm">
+
 <label for="email">Рабочая почта / логин</label>
-<input id="email" type="email" autocomplete="username" required>
+<input
+    id="email"
+    type="email"
+    autocomplete="username"
+    required
+>
 
 <label for="password">Пароль</label>
-<input id="password" type="password" autocomplete="current-password" required>
+<input
+    id="password"
+    type="password"
+    autocomplete="current-password"
+    required
+>
 
 <button id="submit" type="submit">Войти</button>
+
 <div id="msg" role="status"></div>
+
 </form>
 
-<p class="small">Доступ предоставляется администратором WOODLINE.</p>
+<p class="small">
+Доступ предоставляется администратором WOODLINE.
+</p>
+
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 
 <script>
-const client = supabase.createClient(
-    window.WOODLINE_SUPABASE_URL,
-    window.WOODLINE_SUPABASE_ANON_KEY
-);
 
 const form = document.getElementById('loginForm');
 const msg = document.getElementById('msg');
 const btn = document.getElementById('submit');
 
-form.addEventListener('submit', async e => {
-    e.preventDefault();
+let client = null;
 
-    msg.textContent = 'Проверяем данные…';
+// Проверяем подключение Supabase
+try {
+
+    if (!window.supabase) {
+        throw new Error('Библиотека Supabase не загрузилась.');
+    }
+
+    if (!window.WOODLINE_SUPABASE_URL ||
+        !window.WOODLINE_SUPABASE_ANON_KEY) {
+        throw new Error('Не найдены настройки Supabase в config.js.');
+    }
+
+    client = window.supabase.createClient(
+        window.WOODLINE_SUPABASE_URL,
+        window.WOODLINE_SUPABASE_ANON_KEY
+    );
+
+} catch (error) {
+
+    msg.textContent = 'Ошибка подключения: ' + error.message;
     btn.disabled = true;
 
-    const { data, error } = await client.auth.signInWithPassword({
-        email: document.getElementById('email').value.trim(),
-        password: document.getElementById('password').value
-    });
+}
 
-    if (error) {
-        msg.textContent = 'Не удалось войти. Проверьте почту и пароль.';
-        btn.disabled = false;
+// Авторизация
+form.addEventListener('submit', async function(e) {
+
+    e.preventDefault();
+
+    if (!client) {
+        msg.textContent = 'Supabase не подключён. Проверьте config.js.';
         return;
     }
 
-    const { data: p, error: pe } = await client
-        .from('profiles')
-        .select('role,is_active')
-        .eq('id', data.user.id)
-        .single();
+    btn.disabled = true;
+    msg.textContent = 'Проверяем данные…';
 
-    if (pe || !p || p.is_active !== true) {
-        await client.auth.signOut();
+    try {
 
-        msg.textContent = pe
-            ? 'Ошибка чтения профиля: ' + pe.message
-            : 'Профиль не найден или аккаунт не активен';
+        // Этап 1. Проверяем почту и пароль
+        const { data, error } = await client.auth.signInWithPassword({
+
+            email: document.getElementById('email').value.trim(),
+            password: document.getElementById('password').value
+
+        });
+
+        if (error) {
+
+            msg.textContent =
+                'ОШИБКА АВТОРИЗАЦИИ: ' +
+                error.message +
+                (error.code ? ' | Код: ' + error.code : '') +
+                (error.status ? ' | Статус: ' + error.status : '');
+
+            btn.disabled = false;
+            return;
+
+        }
+
+        if (!data.user) {
+
+            msg.textContent = 'Ошибка: Supabase не вернул пользователя.';
+            btn.disabled = false;
+            return;
+
+        }
+
+        msg.textContent = 'Вход выполнен. Проверяем профиль…';
+
+        // Этап 2. Проверяем профиль сотрудника
+        const { data: profile, error: profileError } = await client
+            .from('profiles')
+            .select('role,is_active')
+            .eq('id', data.user.id)
+            .single();
+
+        if (profileError) {
+
+            await client.auth.signOut();
+
+            msg.textContent =
+                'ОШИБКА ЧТЕНИЯ ПРОФИЛЯ: ' +
+                profileError.message +
+                (profileError.code ? ' | Код: ' + profileError.code : '');
+
+            btn.disabled = false;
+            return;
+
+        }
+
+        if (!profile) {
+
+            await client.auth.signOut();
+
+            msg.textContent = 'Профиль пользователя не найден.';
+            btn.disabled = false;
+            return;
+
+        }
+
+        if (profile.is_active !== true) {
+
+            await client.auth.signOut();
+
+            msg.textContent = 'Аккаунт не активен. Обратитесь к администратору.';
+            btn.disabled = false;
+            return;
+
+        }
+
+        if (!profile.role) {
+
+            await client.auth.signOut();
+
+            msg.textContent = 'У пользователя не указана роль.';
+            btn.disabled = false;
+            return;
+
+        }
+
+        // Этап 3. Перенаправляем пользователя
+        msg.style.color = '#267a45';
+        msg.textContent = 'Успешный вход! Перенаправляем…';
+
+        if (profile.role === 'admin') {
+
+            location.href = 'admin.html';
+
+        } else {
+
+            location.href = 'index.html';
+
+        }
+
+    } catch (error) {
+
+        msg.textContent =
+            'НЕПРЕДВИДЕННАЯ ОШИБКА: ' +
+            (error.message || String(error));
 
         btn.disabled = false;
-        return;
+
     }
 
-    location.href = p.role === 'admin'
-        ? 'admin.html'
-        : 'index.html';
 });
+
 </script>
 
 </body>
