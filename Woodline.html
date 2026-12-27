@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WOODLINE — База знаний</title>
+<meta name="description" content="Внутренняя база знаний WOODLINE: каталог товаров и характеристики.">
+<style>
+:root{--bg:#f4f6f8;--panel:#fff;--ink:#202a35;--muted:#718096;--line:#e5eaf0;--accent:#243746;--soft:#f7f9fb;--warn:#fff7e8;--warnink:#895b18;--primary:#243746;--shadow:0 5px 20px rgba(24,39,56,.055);--hover:0 14px 34px rgba(24,39,56,.11);--nav:#f8fafc}
+body[data-theme="dark"]{--bg:#121920;--panel:#1b2630;--ink:#edf2f7;--muted:#a4b1bf;--line:#344451;--accent:#dce7ee;--soft:#202d38;--warn:#3a3021;--warnink:#f4d69a;--primary:#e6edf3;--shadow:0 5px 20px rgba(0,0,0,.18);--hover:0 14px 34px rgba(0,0,0,.28);--nav:#202d38}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;transition:background .2s,color .2s}button,input,select{font:inherit}.shell{max-width:1440px;margin:auto;padding:26px 26px 60px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;padding:0 0 20px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:13px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#203746,#607b83);color:#fff;display:grid;place-items:center;font-weight:850;font-size:21px;letter-spacing:-.5px;box-shadow:0 6px 16px rgba(32,55,70,.18)}.brandname{font-weight:850;letter-spacing:1.5px;font-size:17px}.brandsub{font-size:12px;color:var(--muted);margin-top:1px}.header-actions{display:flex;align-items:center;gap:12px}.toplink{font-size:12px;color:var(--muted);text-decoration:none}.theme-toggle{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:9px 13px;cursor:pointer;box-shadow:var(--shadow);font-weight:650;font-size:12px}.theme-toggle:hover{border-color:#8ca0ad}
+h1{font-size:30px;letter-spacing:-.8px;margin:0 0 5px;font-weight:800}.sub{color:var(--muted);margin:0 0 24px;font-size:14px}.layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:22px;align-items:start}.maincontent{display:flex;flex-direction:column;gap:18px;min-width:0}.global-search{margin:0 0 2px}.global-search .search{width:100%;min-height:54px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:15px;padding:14px 18px 14px 48px;font-size:14px;box-shadow:var(--shadow);background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2380909e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:17px center}.global-search .search:focus{outline:none;border-color:#8ba3b1;box-shadow:0 0 0 4px rgba(116,146,160,.15)}.sidebar,.content{background:var(--panel);border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow)}.sidebar{padding:14px;position:sticky;top:16px}.sidehead{padding:8px 12px 13px;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:1.2px;font-weight:800}.navitem{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--muted);padding:11px 12px;border-radius:11px;margin-bottom:4px;font-size:13px;font-weight:650;transition:.15s}.navitem:hover{background:var(--soft);color:var(--ink)}.navitem.active{background:var(--soft);color:var(--ink);box-shadow:inset 3px 0 #6d8794}.navicon{width:22px;text-align:center;font-size:16px}.content{padding:23px}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;padding-bottom:17px;border-bottom:1px solid var(--line)}.sectionhead h2{font-size:21px;margin:0;font-weight:800;letter-spacing:-.3px}.sectionhead p{color:var(--muted);font-size:12px;margin:4px 0 0}.pill{background:var(--soft);color:var(--muted);border:1px solid var(--line);border-radius:30px;padding:6px 11px;font-size:11px;font-weight:750;white-space:nowrap}.controls{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px}.filter{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:9px 13px;cursor:pointer;font-size:12px}.filter:focus{outline:none;border-color:#8ba3b1}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:none;align-items:stretch}.product{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel);transition:box-shadow .2s,transform .18s;min-width:0;display:flex;flex-direction:column}.product:hover{box-shadow:var(--hover);transform:translateY(-2px)}.photo{width:100%;aspect-ratio:4/3;height:auto;min-height:0;background:var(--soft);display:flex;align-items:center;justify-content:center;color:#82939e;font-size:11px;letter-spacing:.3px;position:relative;overflow:hidden;border-bottom:1px solid var(--line)}.photo img{width:100%;height:100%;max-width:100%;object-fit:contain;object-position:center;display:block;padding:0;box-sizing:border-box}.photo span{position:absolute;inset:0;opacity:.85;align-items:center;justify-content:center}.productbody{padding:17px 18px 16px;display:flex;flex-direction:column;flex:1}.producttitle{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:13px}.product h3{font-size:17px;margin:0;font-weight:800;line-height:1.3;letter-spacing:-.2px}.manufacturer{font-size:11.5px;color:var(--muted);margin-top:5px}.type{font-size:10px;background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:5px 9px;color:var(--muted);white-space:nowrap;font-weight:750;letter-spacing:.2px}.type.chair{background:#e6f3f7;color:#27677c}.type.table{background:#f9f0df;color:#94651c}.type.armchair{background:#f0eafa;color:#7655a5}body[data-theme="dark"] .type.chair{background:#203c47;color:#a8dce9}body[data-theme="dark"] .type.table{background:#453923;color:#f2d49c}body[data-theme="dark"] .type.armchair{background:#382c49;color:#d4b9f3}
+.specs{margin:0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;align-content:start}.info-block{display:block;padding:11px 0 10px;border-bottom:1px solid var(--line);min-width:0}.info-title{margin-bottom:4px;color:var(--muted);font-size:10px;line-height:1.35;font-weight:800;text-transform:uppercase;letter-spacing:.65px}.detail{padding:0;color:var(--ink);font-size:12px;line-height:1.55;overflow-wrap:anywhere}.detail p{margin:3px 0}.detail strong{color:var(--ink)}.info-block.full{grid-column:1/-1}.warning{background:var(--warn);color:var(--warnink);padding:9px 11px;border-radius:9px;margin-top:6px;font-size:11.5px;line-height:1.5}.mutednote{color:var(--muted);font-size:11.5px;margin-top:auto;padding-top:13px;display:flex;align-items:center;gap:5px;border-top:1px solid var(--line)}.mutednote a{color:#4f8294;text-decoration:none;font-weight:750}.mutednote a:hover{text-decoration:underline}body[data-theme="dark"] .mutednote a{color:#9bc6d3}.empty{grid-column:1/-1;padding:42px 20px;text-align:center;color:var(--muted);font-size:14px;background:var(--soft);border:1px dashed var(--line);border-radius:14px}footer{color:var(--muted);font-size:10px;margin-top:22px;display:flex;justify-content:space-between;padding-top:14px;border-top:1px solid var(--line)}
+@media(max-width:1050px){.layout{grid-template-columns:205px minmax(0,1fr);gap:15px}.cards{grid-template-columns:1fr}.photo{height:auto}}
+@media(max-width:760px){.shell{padding:17px 13px 38px}.layout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow-x:auto;gap:4px;padding:8px}.sidehead{display:none}.navitem{white-space:nowrap;margin:0;padding:10px}.content{padding:17px}.cards{grid-template-columns:1fr}.productbody{padding:15px}.photo{height:auto}h1{font-size:25px}}
+@media(max-width:430px){header{align-items:flex-start}.toplink{display:none}.header-actions{margin-left:auto}.theme-toggle{padding:8px 10px}.sectionhead{align-items:flex-start;flex-direction:column}.specs{grid-template-columns:1fr}.info-block.full{grid-column:auto}.photo{height:auto}.producttitle{gap:6px}.product h3{font-size:16px}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header>
+    <div class="brand">
+      <div class="logo">W</div>
+      <div>
+        <div class="brandname">WOODLINE</div>
+        <div class="brandsub">База знаний · Каталог продукции</div>
+      </div>
+    </div>
+    <div class="header-actions"><a class="toplink" href="#" onclick="return false">Внутренний каталог</a><button class="theme-toggle" id="themeToggle" type="button" aria-label="Переключить тему">☾ Тёмная тема</button></div>
+  </header>
+
+  <h1>База знаний</h1>
+  <p class="sub">Единый справочник моделей и характеристик.</p>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidehead">Категории</div>
+      <a class="navitem active" href="#all" data-section="all"><span class="navicon">▦</span>Общее</a>
+      <a class="navitem" href="#beds" data-section="beds"><span class="navicon">🛏</span>Кровати</a>
+      <a class="navitem" href="#mattresses" data-section="mattresses"><span class="navicon">▤</span>Матрасы</a>
+      <a class="navitem" href="#dining" data-section="dining"><span class="navicon">🍽</span>Обеденные комплекты</a>
+      <a class="navitem" href="#bedroom" data-section="bedroom"><span class="navicon">🪑</span>Спальные гарнитуры</a>
+      <a class="navitem" href="#sofas" data-section="sofas"><span class="navicon">🛋</span>Диваны</a>
+      <a class="navitem" href="#tv" data-section="tv"><span class="navicon">▭</span>ТВ-тумбы и столики</a>
+    </aside>
+
+    <div class="maincontent">
+      <div class="global-search">
+        <input class="search" id="globalSearch" placeholder="Поиск по всем товарам: модель, ткань, производитель, размеры…">
+      </div>
+
+      <!-- ОБЩИЙ КАТАЛОГ -->
+      <section class="content" id="all">
+        <div class="sectionhead">
+          <div>
+            <h2>Все товары</h2>
+            <p>Общий каталог всех категорий продукции</p>
+          </div>
+          <span class="pill" id="allCount">—</span>
+        </div>
+        <div class="cards" id="allCards"></div>
+        <footer>
+          <span>WOODLINE · Внутренняя база знаний</span>
+          <span>Раздел: Все товары</span>
+        </footer>
+      </section>
+
+      <!-- КРОВАТИ -->
+      <section class="content" id="beds" style="display:none;">
+        <div class="sectionhead">
+          <div>
+            <h2>Кровати</h2>
+            <p>Карточки моделей и характеристики</p>
+          </div>
+          <span class="pill" id="bedsCount">—</span>
+        </div>
+        <div class="cards" id="cards"></div>
+        <footer>
+          <span>WOODLINE · Внутренняя база знаний</span>
+          <span>Раздел: Кровати</span>
+        </footer>
+      </section>
+
+      <!-- МАТРАСЫ -->
+      <section class="content" id="mattresses" style="display:none;">
+        <div class="sectionhead">
+          <div>
+            <h2>Матрасы и аксессуары</h2>
+            <p>Матрасы, наматрасники и подушки · состав, нагрузка и характеристики</p>
+          </div>
+          <span class="pill" id="mattressesCount">—</span>
+        </div>
+        <div class="cards" id="mCards"></div>
+        <footer>
+          <span>WOODLINE · Внутренняя база знаний</span>
+          <span>Раздел: Матрасы</span>
+        </footer>
+      </section>
+
+      <!-- ОБЕДЕННЫЕ КОМПЛЕКТЫ -->
+      <section class="content" id="dining" style="display:none;">
+        <div class="sectionhead">
+          <div>
+            <h2>Обеденные комплекты</h2>
+            <p>Стулья, кресла и столы · материалы, размеры и особенности</p>
+          </div>
+          <span class="pill" id="diningCount">—</span>
+        </div>
+        <div class="controls">
+          <select class="filter" id="typeFilter">
+            <option value="">Все типы</option>
+            <option value="Стул">Стулья</option>
+            <option value="Стол">Столы</option>
+            <option value="Кресло">Кресла</option>
+          </select>
+          <select class="filter" id="makerFilter">
+            <option value="">Все производители</option>
+          </select>
+        </div>
+        <div class="cards" id="dCards"></div>
+        <footer>
+          <span>WOODLINE · Внутренняя база знаний</span>
+          <span>Раздел: Обеденные комплекты</span>
+        </footer>
+      </section>
+
+      <!-- СПАЛЬНЫЕ ГАРНИТУРЫ -->
+      <section class="content" id="bedroom" style="display:none;">
+        <div class="sectionhead">
+          <div>
+            <h2>Спальные гарнитуры</h2>
+            <p>Комплекты: шкаф + кровать + комод + тумбы · Перфект мебель и другие</p>
+          </div>
+          <span class="pill" id="bedroomCount">—</span>
+        </div>
+        <div class="cards" id="bCards"></div>
+        <footer>
+          <span>WOODLINE · Внутренняя база знаний</span>
+          <span>Раздел: Спальные гарнитуры</span>
+        </footer>
+      </section>
+
+      <!-- ДИВАНЫ -->
+      <section class="content" id="sofas" style="display:none;">
+        <div class="sectionhead">
+          <div>
+            <h2>Диваны</h2>
+            <p>Прямые, угловые, модульные · ткани, наполнение, условия заказа</p>
+          </div>
+          <span class="pill" id="sofasCount">—</span>
+        </div>
+        <div class="cards" id="sCards"></div>
+        <footer>
+          <span>WOODLINE · Внутренняя база знаний</span>
+          <span>Раздел: Диваны</span>
+        </footer>
+      </section>
+
+      <!-- ТВ-ТУМБЫ И СТОЛИКИ -->
+      <section class="content" id="tv" style="display:none;">
+        <div class="sectionhead">
+          <div>
+            <h2>ТВ-тумбы и столики</h2>
+            <p>ТВ-тумбы, консоли, журнальные и придиванные столики, горки, прихожие</p>
+          </div>
+          <span class="pill" id="tvCount">—</span>
+        </div>
+        <div class="cards" id="tCards"></div>
+        <footer>
+          <span>WOODLINE · Внутренняя база знаний</span>
+          <span>Раздел: ТВ-тумбы и столики</span>
+        </footer>
+      </section>
+
+      <!-- ЗАГЛУШКА -->
+      <section class="content" id="later" style="display:none;">
+        <div class="sectionhead">
+          <div>
+            <h2>Раздел в разработке</h2>
+            <p>Скоро здесь появится новый ассортимент</p>
+          </div>
+        </div>
+        <div class="empty">Этот раздел пока пуст. Данные будут добавлены позже.</div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script>
+/*
+  ФОТОГРАФИИ:
+  Создайте рядом с index.html папку «Фото», а внутри папки категорий:
+  «Кровати», «Матрасы», «Обеденные группы», «Спальные гарнитуры», «Диваны», «ТВ-тумбы».
+  Фото называйте точно как товар и сохраняйте в формате .jpg.
+  Пример: Фото/Кровати/Верто-лайт New.jpg
+  Если фото нет, показывается заглушка «Фото пока не добавлено».
+*/
+
+// ==================== КРОВАТИ ====================
+const products = [
+{names:"Верто-лайт New",type:"Лайт",maker:"Толиб Акя",fabric:"Рояль",standard:[["200×180 см","5 300 000 сум","8 м"],["200×160 см","5 300 000 сум","7 м"],["200×90 см","4 900 000 сум","6 м"]],custom:[["200×220 см","9 200 000 сум"],["200×200 см","8 800 000 сум"],["210×170 см","8 500 000 сум"],["200×150 см","7 000 000 сум"],["200×140 см","6 900 000 сум"],["200×120 см","6 400 000 сум"],["200×110 см","6 300 000 сум"],["200×100 см","5 600 000 сум"]],discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],customDiscount:"25%",frame:"МДФ панели 6 и 16 мм, сосновый брус, HDF панели",warranty:"4 месяца",lead:"15–20 дней",notes:["Наличие ткани уточнять у Толиб ака.","На заказ из неутверждённой ткани брать нельзя."],supplier:"Толиб Акя",link:"https://t.me/+N9zSQhlZZfAyM2Ni"},
+{names:"Верто П/М New",type:"П/М",maker:"Толиб Акя",fabric:"Рояль",standard:[["200×180 см","7 900 000 сум","8 м"],["200×160 см","7 900 000 сум","7 м"],["200×90 см","7 600 000 сум","6 м"]],custom:[["200×220 см","11 200 000 сум","10 м"],["200×200 см","10 600 000 сум","9 м"],["210×170 см","9 900 000 сум","8 м"],["200×150 см","8 400 000 сум","6 м"],["200×140 см","8 400 000 сум","6 м"],["200×120 см","7 800 000 сум","6 м"],["200×110 см","7 700 000 сум","6 м"],["200×100 см","7 600 000 сум","6 м"]],discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],customDiscount:"25%",frame:"ЛМДФ панели 6 и 16 мм, сосновый брус, HDF панели, трубчатый металл",mechanism:"Цельная платформа, два поршня. Грузоподъёмность каждого бокового поршня — 1200 Н (по 122,3 кг).",warranty:"4 месяца",lead:"15–20 дней",notes:["Наличие ткани уточнять у Толиб ака.","На заказ из неутверждённой ткани брать нельзя."],supplier:"Толиб Акя",link:"https://t.me/+N9zSQhlZZfAyM2Ni"},
+{names:"Дияна-лайт",type:"Лайт",maker:"Толиб Акя",fabric:"Рояль",standard:[["200×180 см","6 900 000 сум","8 м"],["200×160 см","6 900 000 сум","7 м"]],discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],frame:"МДФ панели 6 и 16 мм, сосновый брус, HDF панели",warranty:"1 год",lead:"10–15 дней, в зависимости от размера",notes:["Наличие ткани уточнять у Толиб ака.","На заказ допускается неутверждённая ткань стоимостью до 25 000 сум/м без наценки. Если ткань дороже: разницу умножить на 2, затем на метраж ткани и прибавить к цене со скидкой."],supplier:"Толиб Акя",link:"https://t.me/+N9zSQhlZZfAyM2Ni"},
+{names:"Дияна П/М",type:"П/М",maker:"Толиб Акя",fabric:"Рояль",standard:[["200×180 см","9 900 000 сум","8 м"],["200×160 см","9 900 000 сум","7 м"]],discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],frame:"ЛМДФ панели 6 и 16 мм, сосновый брус, HDF панели, трубчатый металл",mechanism:"Гидравлический механизм. Боковые поршни — по 1200 Н (по 122,3 кг); в центре 2 поршня по 600 Н (по 61,2 кг).",warranty:"1 год",lead:"10–15 дней",notes:["Наличие ткани уточнять у Толиб ака.","На заказ допускается неутверждённая ткань стоимостью до 25 000 сум/м без наценки. Если ткань дороже: разницу умножить на 2, затем на метраж ткани и прибавить к цене со скидкой."],supplier:"Толиб Акя",link:"https://t.me/+N9zSQhlZZfAyM2Ni"},
+{names:"Валенсия-лайт",type:"Лайт",maker:"Толиб Акя",fabric:"Рояль, Венера",standard:[["200×180 см","7 900 000 сум"],["200×160 см","7 900 000 сум"],["200×90 см","5 800 000 сум"]],custom:[["200×220 см","10 500 000 сум"],["200×200 см","9 900 000 сум"],["210×170 см","9 600 000 сум"],["200×150 см","8 200 000 сум"],["200×140 см","8 000 000 сум"],["200×120 см","7 400 000 сум"],["200×110 см","7 100 000 сум"],["200×100 см","6 500 000 сум"]],discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],customDiscount:"25%",frame:"МДФ панели 6 и 16 мм, сосновый брус, HDF панели",warranty:"1 год",lead:"10–15 дней, в зависимости от размера",notes:["Наличие ткани уточнять у Толиб ака.","На заказ допускается неутверждённая ткань стоимостью до 2,5 $/м без наценки. Если ткань дороже: разницу умножить на 2, затем на метраж ткани и прибавить к цене со скидкой."],supplier:"Толиб Акя",link:"https://t.me/+N9zSQhlZZfAyM2Ni"},
+{names:"Хлоя-лайт",type:"Лайт",maker:"Толиб Акя",fabric:"Рояль, Венера",standard:[["200×180 см","7 900 000 сум"],["200×160 см","7 900 000 сум"],["200×90 см","5 800 000 сум"]],custom:[["200×220 см","10 500 000 сум"],["200×200 см","9 900 000 сум"],["210×170 см","9 600 000 сум"],["200×150 см","8 200 000 сум"],["200×140 см","8 000 000 сум"],["200×120 см","7 400 000 сум"],["200×110 см","7 100 000 сум"],["200×100 см","6 500 000 сум"]],discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],customDiscount:"25%",frame:"МДФ панели 6 и 16 мм, сосновый брус, HDF панели",warranty:"1 год",lead:"10–15 дней, в зависимости от размера",notes:["Наличие ткани уточнять у Толиб ака.","На заказ допускается неутверждённая ткань стоимостью до 2,5 $/м без наценки. Если ткань дороже: разницу умножить на 2, затем на метраж ткани и прибавить к цене со скидкой."],supplier:"Толиб Акя",link:"https://t.me/+N9zSQhlZZfAyM2Ni"},
+{names:"Валенсия П/М",type:"Лайт",maker:"Толиб Акя",fabric:"Рояль, Венера",standard:[["200×180 см","7 900 000 сум"],["200×160 см","7 900 000 сум"],["200×90 см","5 800 000 сум"]],custom:[["200×220 см","10 500 000 сум"],["200×200 см","9 900 000 сум"],["210×170 см","9 600 000 сум"],["200×150 см","8 200 000 сум"],["200×140 см","8 000 000 сум"],["200×120 см","7 400 000 сум"],["200×110 см","7 100 000 сум"],["200×100 см","6 500 000 сум"]],discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],customDiscount:"25%",frame:"МДФ панели 6 и 16 мм, сосновый брус, HDF панели",warranty:"1 год",lead:"10–15 дней, в зависимости от размера",notes:["Наличие ткани уточнять у Толиб ака.","На заказ допускается неутверждённая ткань стоимостью до 2,5 $/м без наценки. Если ткань дороже: разницу умножить на 2, затем на метраж ткани и прибавить к цене со скидкой."],supplier:"Толиб Акя",link:"https://t.me/+N9zSQhlZZfAyM2Ni"},
+{names:"Хлоя П/М",type:"Лайт",maker:"Толиб Акя",fabric:"Рояль, Венера",standard:[["200×180 см","7 900 000 сум"],["200×160 см","7 900 000 сум"],["200×90 см","5 800 000 сум"]],custom:[["200×220 см","10 500 000 сум"],["200×200 см","9 900 000 сум"],["210×170 см","9 600 000 сум"],["200×150 см","8 200 000 сум"],["200×140 см","8 000 000 сум"],["200×120 см","7 400 000 сум"],["200×110 см","7 100 000 сум"],["200×100 см","6 500 000 сум"]],discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],customDiscount:"25%",frame:"МДФ панели 6 и 16 мм, сосновый брус, HDF панели",warranty:"1 год",lead:"10–15 дней, в зависимости от размера",notes:["Наличие ткани уточнять у Толиб ака.","На заказ допускается неутверждённая ткань стоимостью до 2,5 $/м без наценки. Если ткань дороже: разницу умножить на 2, затем на метраж ткани и прибавить к цене со скидкой."],supplier:"Толиб Акя",link:"https://t.me/+N9zSQhlZZfAyM2Ni"},
+{names:"Элис П/М",type:"Лайт",maker:"Толиб Акя",fabric:"Рояль, Венера",standard:[["200×180 см","7 900 000 сум"],["200×160 см","7 900 000 сум"],["200×90 см","5 800 000 сум"]],custom:[["200×220 см","10 500 000 сум"],["200×200 см","9 900 000 сум"],["210×170 см","9 600 000 сум"],["200×150 см","8 200 000 сум"],["200×140 см","8 000 000 сум"],["200×120 см","7 400 000 сум"],["200×110 см","7 100 000 сум"],["200×100 см","6 500 000 сум"]],discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],customDiscount:"25%",frame:"МДФ панели 6 и 16 мм, сосновый брус, HDF панели",warranty:"1 год",lead:"10–15 дней, в зависимости от размера",notes:["Наличие ткани уточнять у Толиб ака.","На заказ допускается неутверждённая ткань стоимостью до 2,5 $/м без наценки. Если ткань дороже: разницу умножить на 2, затем на метраж ткани и прибавить к цене со скидкой."],supplier:"Толиб Акя",link:"https://t.me/+N9zSQhlZZfAyM2Ni"},
+{names:"Элис-лайт",type:"Лайт",maker:"Толиб Акя",fabric:"Рояль, Венера",standard:[["200×180 см","7 900 000 сум"],["200×160 см","7 900 000 сум"],["200×90 см","5 800 000 сум"]],custom:[["200×220 см","10 500 000 сум"],["200×200 см","9 900 000 сум"],["210×170 см","9 600 000 сум"],["200×150 см","8 200 000 сум"],["200×140 см","8 000 000 сум"],["200×120 см","7 400 000 сум"],["200×110 см","7 100 000 сум"],["200×100 см","6 500 000 сум"]],discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],customDiscount:"25%",frame:"МДФ панели 6 и 16 мм, сосновый брус, HDF панели",warranty:"1 год",lead:"10–15 дней, в зависимости от размера",notes:["Наличие ткани уточнять у Толиб ака.","На заказ допускается неутверждённая ткань стоимостью до 2,5 $/м без наценки. Если ткань дороже: разницу умножить на 2, затем на метраж ткани и прибавить к цене со скидкой."],supplier:"Толиб Акя",link:"https://t.me/+N9zSQhlZZfAyM2Ni"},
+{names:"Милан Лайт",type:"Лайт",maker:"Толиб Акя",fabric:"AVVA (Stoffa)",standard:[["200×180 см","11 400 000 сум","8 м"],["200×160 см","11 400 000 сум","8 м"]],discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],frame:"МДФ панели 6, 16 и 8 мм, сосновый брус, HDF панели",warranty:"1 год",lead:"10–15 дней",notes:["На заказ допускается неутверждённая ткань стоимостью до 3 $/м без наценки. Если ткань дороже: разницу умножить на 2, затем на метраж ткани и прибавить к цене со скидкой."],supplier:"Толиб Акя",link:"https://t.me/+N9zSQhlZZfAyM2Ni"},
+{names:"Милан П/М",type:"П/М",maker:"Фабрика Кола",fabric:"Malih Dubai 11, 5, 4",standard:[["200×180 см","15 200 000 сум","8 м"]],discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],frame:"ЛМДФ панели 16 мм, сосновый брус, HDF панели, трубчатый металл",mechanism:"Гидравлический механизм в отсеке для хранения (Турция). Грузоподъёмность каждого поршня — 750 Н (73,5 кг).",warranty:"1 год",lead:"10–15 дней",notes:["На заказ из неутверждённой ткани брать нельзя."],supplier:"Фабрика Кола"},
+{names:"Роберт С П/М",type:"П/М",maker:"Толиб Акя",fabric:"Puente",standard:[["200×180 см","18 900 000 сум"],["200×160 см","18 900 000 сум"]],discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],frame:"Фанера, брус, ЛМДФ 6 и 16 мм",platform:"Металлический профиль, фанера в виде ламелей",mechanism:"Гидравлический механизм (Турция). Боковые поршни — по 1200 Н (по 122,3 кг); в центре 2 поршня по 600 Н (по 61,2 кг).",warranty:"1 год",lead:"10–15 рабочих дней",notes:["На заказ допускается неутверждённая ткань стоимостью до 7,5 $/м без наценки. Если ткань дороже: разницу умножить на 2, затем на метраж ткани и прибавить к цене со скидкой."],supplier:"Толиб Акя",link:"https://t.me/+N9zSQhlZZfAyM2Ni"},
+{names:"Нордис П/М",type:"П/М",maker:"X мебель",fabric:"Fjort, Ава, Тесоро",standard:[["200×180 см","15 600 000 сум","8 м"],["210×170 см","15 600 000 сум","8 м"],["200×110 см","11 200 000 сум"]],discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],frame:"Фанера, МДФ, HDF",mechanism:"Гидравлический механизм (Турция). Грузоподъёмность каждого поршня — 1200 Н (122,3 кг).",warranty:"1 год",supplier:"X мебель",link:"https://t.me/+a8xqr3e05b1jNmFi"},
+{names:"Нордис 2 П/М",type:"П/М",maker:"X мебель",fabric:"Fjort, Ава, Тесоро",standard:[["200×180 см","15 600 000 сум","8 м"],["210×170 см","15 600 000 сум","8 м"],["200×110 см","11 200 000 сум"]],discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],frame:"Фанера, МДФ, HDF",mechanism:"Гидравлический механизм (Турция). Грузоподъёмность каждого поршня — 1200 Н (122,3 кг).",warranty:"1 год",supplier:"X мебель",link:"https://t.me/+a8xqr3e05b1jNmFi"},
+{names:"Дженни П/М",type:"П/М",maker:"X мебель",fabric:"Fjort, Ава, Тесоро",standard:[["200×180 см","15 600 000 сум","8 м"],["210×170 см","15 600 000 сум","8 м"],["200×110 см","11 200 000 сум"]],discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],frame:"Фанера, МДФ, HDF",mechanism:"Гидравлический механизм (Турция). Грузоподъёмность каждого поршня — 1200 Н (122,3 кг).",warranty:"1 год",supplier:"X мебель",link:"https://t.me/+a8xqr3e05b1jNmFi"},
+{names:"Милан П/М New",type:"П/М",maker:"Фабрика Кола",fabric:"Spain 4, 5, 16 (Almalih)",standard:[["200×180 см","18 900 000 сум"]],other:["Размер 200×110 см — цена не указана в исходных данных."],discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],frame:"ЛМДФ панели 16 мм, сосновый брус, HDF панели, трубчатый металл",mechanism:"Гидравлический механизм в отсеке для хранения (Турция). Грузоподъёмность каждого поршня — 750 Н (73,5 кг).",warranty:"1 год",lead:"10–15 дней",notes:["На заказ из неутверждённой ткани брать нельзя."],supplier:"Фабрика Кола"},
+{names:"Нордис П/М New",type:"П/М",maker:"X мебель",fabric:"Fjord",standard:[["200×110 см","13 200 000 сум","6 м"]],discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],frame:"Фанера, МДФ, HDF",mechanism:"Гидравлический механизм (Турция). Грузоподъёмность каждого поршня — 1200 Н (122,3 кг).",warranty:"1 год",supplier:"X мебель",link:"https://t.me/+a8xqr3e05b1jNmFi"}
+];
+
+// ==================== МАТРАСЫ ====================
+const mattresses = [
+{names:'Подушка Orto memory',type:'Подушка',maker:'Не указан',standard:[['Цена за штуку','900 000 сум']],discount:['За штуку — 60%','За пару — 65%']},
+{names:'Наматрасник Аква',type:'Наматрасник',maker:'Не указан',standard:[['200×80 см','300 000 сум'],['200×90 см','350 000 сум'],['200×100 см','390 000 сум'],['200×120 см','460 000 сум'],['200×140 см','550 000 сум'],['200×160 см','600 000 сум'],['200×180 см','690 000 сум'],['210×170 см','700 000 сум'],['200×200 см','770 000 сум']],discount:['30%'],notes:['Нестандартные размеры обговариваются с поставщиком. Сообщите сумму продукт-менеджеру, чтобы получить окончательную цену продажи.']},
+{names:'Подушка Роял',type:'Подушка',maker:'Не указан',standard:[['Цена за штуку','260 000 сум']],discount:['1 шт. — 60%','2 шт. — 65%','4 шт. — 70%'],cover:'Хлопок (х/б).',composition:['Наполнитель: холлофайбер.','Размер: 50×70 см.','Цвет: белый.'],notes:['На заказ брать нельзя.']},
+{names:'Наматрасник Дрим',type:'Наматрасник',maker:'Не указан',standard:[['200×180 см','660 000 сум'],['210×170 см','660 000 сум'],['200×160 см','640 000 сум'],['200×90 см','460 000 сум']],discount:['45%'],composition:['Наполнение: метражный синтепон, местное производство.'],cover:'Супер сатин: 80% хлопок, 20% полиэстер.',bonus:'200×180 см — 50 000 сум; 210×170 см — 50 000 сум; 200×160 см — 50 000 сум; 200×90 см — 30 000 сум.',notes:['Гарантии нет.','На заказ брать нельзя.']},
+{names:'Наматрасник Ti-300',type:'Наматрасник',maker:'Foam Line',standard:[['200×180 см','560 000 сум'],['200×160 см','560 000 сум'],['200×90 см','420 000 сум']],discount:['35%'],bonus:'200×180 см — 50 000 сум; 200×160 см — 50 000 сум; 200×90 см — 30 000 сум.',link:'https://t.me/+2UI5rb9PLatmMDM6'},
+{names:'Бостон Лайт',type:'Матрас',maker:'FoamLine',standard:[['Цена за м²','850 000 сум']],discount:['40%'],composition:['Нижний слой: ППУ-ST 25×36, 10 см.','Верхний слой: ППУ-ST 30×40, 4 см.'],cover:'Жакард.',load:'Не указана в исходных данных.',warranty:'Не указана в исходных данных.',delivery:'100 000 сум.',lead:'6 рабочих дней',link:'https://t.me/+2UI5rb9PLatmMDM6'},
+{names:'Регнум Лайт',type:'Матрас',maker:'FoamLine',standard:[['Цена за м²','1 150 000 сум']],discount:['40%'],composition:['Нижний слой: ППУ-ST 25×36, 15 см.','Верхний слой: ППУ-Soft 30×30, 4 см.'],cover:'Жакард.',load:'Не указана в исходных данных.',warranty:'Не указана в исходных данных.',delivery:'100 000 сум.',lead:'6 рабочих дней',link:'https://t.me/+2UI5rb9PLatmMDM6'},
+{names:'Эллипс Лайт',type:'Матрас',maker:'FoamLine',standard:[['Цена за м²','1 100 000 сум']],discount:['40%'],composition:['Нижний слой: термоволокно.','Независимый пружинный блок — 14 см.','Затем термоволокно.','ППУ-ST 30×40 — 4 см.','По бокам ППУ 22×40 — 7 см.'],cover:'Жакард.',load:'Не указана в исходных данных.',warranty:'Не указана в исходных данных.',lead:'6 рабочих дней',link:'https://t.me/+2UI5rb9PLatmMDM6'},
+{names:'Стоун New',type:'Матрас',maker:'Фираж',standard:[['Цена за м²','1 750 000 сум']],discount:['45%'],composition:['Нижний слой: ППУ ST-25, 12 см.','Средний слой: ST3040, 4 см.','Верхний слой: SOFT-30×30, 4 см.'],cover:'Жакард.',load:'До 110 кг.',warranty:'4 года',lead:'10 рабочих дней',link:'https://t.me/+LIiwBmDuA_wzMGRi'},
+{names:'Беверли New',type:'Матрас',maker:'Фираж',standard:[['Цена','1 650 000 сум']],discount:['45%'],composition:['Нижний слой: НПБ, 18 см.','Средний слой: ST25, 4 см.','Верхний слой: ST3040, 4 см.','Боковина матраса: ST3040, 10 см.'],cover:'Жакард.',load:'До 110 кг.',warranty:'4 года',lead:'10 рабочих дней',link:'https://t.me/+LIiwBmDuA_wzMGRi'},
+{names:'Мемори New',type:'Матрас',maker:'Фираж',standard:[['Цена за м²','2 200 000 сум']],discount:['45%'],composition:['Нижний слой: ППУ ST-25, 14 см.','Средний слой: ST3040, 4 см.','Верхний слой: Memory Foam 4020, 5 см.'],cover:'Жакард.',load:'До 110 кг.',warranty:'4 года',lead:'10 рабочих дней',link:'https://t.me/+LIiwBmDuA_wzMGRi'},
+{names:'Софт',type:'Матрас',maker:'Фираж',standard:[['Цена за м²','2 000 000 сум']],discount:['45%'],composition:['Нижний слой: ППУ ST 30×40, 12 см.','Средний слой: ППУ S 30×30, 5 см.','Верхний слой: ППУ S 30×30, 5 см.','Боковина матраса: Byork Ash (Ametist).'],cover:'Джакард.',load:'120 кг.',warranty:'6 лет',lead:'10 рабочих дней',link:'https://t.me/+LIiwBmDuA_wzMGRi'},
+{names:'Сакура New',type:'Матрас',maker:'Фираж',standard:[['Цена','2 100 000 сум']],discount:['45%'],composition:['Нижний слой: НПБ, 18 см.','Средний слой: ППУ S3030, 5 см.','Верхний слой: ППУ S3030, 5 см.','Боковина матраса: Byork Ash (Ametist).'],cover:'Жакард.',load:'До 120 кг.',warranty:'6 лет',lead:'10 рабочих дней',link:'https://t.me/+LIiwBmDuA_wzMGRi'},
+{names:'Харви',type:'Матрас',maker:'Фираж',standard:[['Цена за м²','2 200 000 сум']],discount:['45%'],composition:['Нижний слой: ППУ ST 30×40, 12 см.','Средний слой: ППУ S 30×30, 5 см.','Верхний слой: ППУ HR 30×35, 5 см.','Боковина матраса: Byork Ash.'],cover:'Джакард.',load:'До 120 кг.',warranty:'6 лет',lead:'10 рабочих дней',link:'https://t.me/+LIiwBmDuA_wzMGRi'},
+{names:'Дюна',type:'Матрас',maker:'Фираж',standard:[['Цена за м²','2 750 000 сум']],discount:['45%'],composition:['Нижний слой: ППУ ST 30×40, 14 см.','Средний слой: ППУ S 30×30, 5 см.','Верхний слой: Memory Foam, 5 см.','Боковина матраса: Byork Ash.'],cover:'Джакард.',load:'120 кг.',warranty:'6 лет',lead:'10 рабочих дней',link:'https://t.me/+LIiwBmDuA_wzMGRi'},
+{names:'Бора',type:'Матрас',maker:'FoamLine',standard:[['Цена за м²','2 600 000 сум']],discount:['50%'],composition:['Нижний слой: ППУ-ST 3040, 18 см.','Верхний слой: ППУ-S 3030, 5 см.'],cover:'Нижний слой — жакард; верхний слой — трикотаж.',load:'До 120 кг.',warranty:'6 лет',lead:'10 рабочих дней; нестандарт — 16 рабочих дней',link:'https://t.me/+-aiOAXm1PrRhZWVi'},
+{names:'Бронкс',type:'Матрас',maker:'FoamLine',standard:[['Цена за м²','2 750 000 сум']],discount:['50%'],composition:['Нижний слой: ППУ-ST 3040, 18 см.','Верхний слой: ППУ-HR 3035, 5 см.'],cover:'Нижний слой — жакард; верхний слой — трикотаж.',load:'До 130 кг.',warranty:'6 лет',lead:'10 рабочих дней; нестандарт — 16 рабочих дней',link:'https://t.me/+-aiOAXm1PrRhZWVi'},
+{names:'Либра',type:'Матрас',maker:'FoamLine',standard:[['Цена за м²','3 000 000 сум']],discount:['50%'],composition:['Нижний слой: ППУ-ST 3040, 2 см.','Средний слой: НПБ, 20 см.','Средний слой: ППУ-ST 3040, 4 см.','Верхний слой: ППУ-S 3030, 5 см.'],cover:'Нижний слой — жаккард; верхний слой — трикотаж.',load:'До 130 кг.',warranty:'6 лет',lead:'10 рабочих дней; нестандарт — 16 рабочих дней',link:'https://t.me/+-aiOAXm1PrRhZWVi'},
+{names:'Росса',type:'Матрас',maker:'FoamLine',standard:[['Цена за м²','2 700 000 сум']],discount:['50%'],composition:['Нижний слой: ППУ-ST 3040, 2 см.','Средний слой: НПБ, 20 см.','Средний слой: ППУ-ST 3040, 4 см.','Верхний слой: ППУ-ST 3040, 5 см.'],cover:'Нижний слой — жаккард; верхний слой — трикотаж.',load:'До 130 кг.',warranty:'6 лет',lead:'10 рабочих дней; нестандарт — 16 рабочих дней',link:'https://t.me/+-aiOAXm1PrRhZWVi'},
+{names:'Найт',type:'Матрас',maker:'FoamLine',standard:[['Цена за м²','3 000 000 сум']],discount:['50%'],composition:['Нижний слой: ППУ-ST 3040, 18 см.','Средний слой: RBD-40, 4 см.','Верхний слой: ППУ-S 35×30, 5 см.'],cover:'Нижний и верхний слои — трикотаж.',load:'До 140 кг.',warranty:'7 лет',lead:'10 рабочих дней; нестандарт — 16 рабочих дней',link:'https://t.me/+-aiOAXm1PrRhZWVi'},
+{names:'Нолан',type:'Матрас',maker:'FoamLine',standard:[['Цена за м²','3 300 000 сум']],discount:['50%'],composition:['Нижний слой: ППУ-ST 3040, 18 см.','Средний слой: RBD-40, 4 см.','Верхний слой: ППУ-HR 30×35, 5 см.'],cover:'Нижний и верхний слои — трикотаж.',load:'До 160 кг.',warranty:'7 лет',lead:'10 рабочих дней; нестандарт — 16 рабочих дней',link:'https://t.me/+-aiOAXm1PrRhZWVi'},
+{names:'Ривер',type:'Матрас',maker:'FoamLine',standard:[['Цена за м²','4 400 000 сум']],discount:['50%'],composition:['Нижний слой: ППУ-ST 3040, 18 см.','Средний слой: RBD-40, 4 см.','Верхний слой: ППУ-LR 5014, 5 см.'],cover:'Нижний и верхний слои — трикотаж.',load:'До 140 кг.',warranty:'7 лет',lead:'10 рабочих дней; нестандарт — 16 рабочих дней',link:'https://t.me/+-aiOAXm1PrRhZWVi'},
+{names:'Хилл',type:'Матрас',maker:'FoamLine',standard:[['Цена за м²','3 300 000 сум']],discount:['50%'],composition:['Нижний слой: ППУ-ST 3040, 5 см.','Средний слой: НПБ, 14 см.','Средний слой: RBD-40, 4 см.','Верхний слой: ППУ-S 3530, 5 см.'],cover:'Нижний и верхний слои — трикотаж.',load:'До 160 кг.',warranty:'7 лет',lead:'10 рабочих дней; нестандарт — 16 рабочих дней',link:'https://t.me/+-aiOAXm1PrRhZWVi'},
+{names:'Хэвен',type:'Матрас',maker:'FoamLine',standard:[['Цена за м²','3 850 000 сум']],discount:['50%'],composition:['Нижний слой: ППУ-ST 3040, 5 см.','Средний слой: НПБ, 14 см.','Средний слой: RBD-40, 4 см.','Верхний слой: ППУ-HR 3035, 5 см.'],cover:'Нижний и верхний слои — трикотаж.',load:'До 180 кг.',warranty:'7 лет',lead:'10 рабочих дней; нестандарт — 16 рабочих дней',link:'https://t.me/+-aiOAXm1PrRhZWVi'},
+{names:'Мэллоу',type:'Матрас',maker:'FoamLine',standard:[['Цена за м²','4 800 000 сум']],discount:['50%'],composition:['Нижний слой: ППУ-ST 3040, 5 см.','Средний слой: НПБ, 14 см.','Средний слой: RBD-40, 4 см.','Верхний слой: ППУ-LR 5014, 5 см.'],cover:'Нижний и верхний слои — трикотаж.',load:'До 160 кг.',warranty:'7 лет',lead:'10 рабочих дней; нестандарт — 16 рабочих дней',link:'https://t.me/+-aiOAXm1PrRhZWVi'},
+{names:'РБД Топпер',type:'Топпер',maker:'Foam Line',standard:[['Цена за м²','480 000 сум']],discount:['40%'],composition:['РБД Топпер 40 плотности — 3 см.','Высота: 4 см.'],cover:'Трикотаж.',lead:'10 дней',link:'https://t.me/+2UI5rb9PLatmMDM6'}
+];
+
+// ==================== ОБЕДЕННЫЕ КОМПЛЕКТЫ ====================
+const dining = [
+// === СТУЛЬЯ Yassi mebel ===
+{names:"Стул Феликс 2",type:"Стул",maker:"Yassi mebel",price:"2 200 000",fabric:"Шторм",frame:"Фанера",legs:"Карагач (д3, д5, слоновая кость, белый, чёрный)",fill:"ППУ 22 плотности",load:"120 кг",warranty:"1 год",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],notes:["На заказ из неутверждённой ткани до 7$/м без наценки. При выборе ткани дороже разница умножается на два, затем на метраж ткани и прибавляется к цене со скидкой."],link:"https://t.me/+OFelgsUk1So3ZWZi"},
+{names:"Стул Марко",type:"Стул",maker:"Yassi mebel",price:"1 600 000",fabric:"Шторм",frame:"Фанера",legs:"Орех (д5, слоновая кость, белый, чёрный)",fill:"ППУ 22 плотности",load:"110 кг",warranty:"1 год",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],notes:["На заказ из неутверждённой ткани до 7$/м без наценки. При выборе ткани дороже разница умножается на два, затем на метраж ткани и прибавляется к цене со скидкой."],link:"https://t.me/+OFelgsUk1So3ZWZi"},
+{names:"Стул Йорк",type:"Стул",maker:"Yassi mebel",price:"950 000",frame:"Тополь (Слоновая кость, Белый, Орех, Чёрный)",fill:"ППУ 22 плотности",load:"90 кг",warranty:"1 год",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],notes:["На заказ из неутверждённой ткани до 7$/м без наценки. При выборе ткани дороже разница умножается на два, затем на метраж ткани и прибавляется к цене со скидкой."],link:"https://t.me/+OFelgsUk1So3ZWZi"},
+{names:"Стул Феликс",type:"Стул",maker:"Yassi mebel",price:"1 900 000",frame:"Фанера",legs:"Карагач (д3, д5, слоновая кость, белый, чёрный)",fill:"ППУ 22 плотности",load:"120 кг",warranty:"1 год",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],notes:["На заказ из неутверждённой ткани до 7$/м без наценки. При выборе ткани дороже разница умножается на два, затем на метраж ткани и прибавляется к цене со скидкой."],link:"https://t.me/+OFelgsUk1So3ZWZi"},
+{names:"Стул Марк",type:"Стул",maker:"Yassi mebel",price:"1 900 000",frame:"Фанера",legs:"Орех (д5, слоновая кость, белый, чёрный)",fill:"ППУ 22 плотности",load:"120 кг",warranty:"1 год",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],notes:["На заказ из неутверждённой ткани до 7$/м без наценки. При выборе ткани дороже разница умножается на два, затем на метраж ткани и прибавляется к цене со скидкой."],link:"https://t.me/+OFelgsUk1So3ZWZi"},
+{names:"Стул Рокко",type:"Стул",maker:"Yassi mebel",price:"2 100 000",frame:"Фанера",legs:"Орех (д5, слоновая кость, белый, чёрный)",fill:"ППУ 22 плотности",load:"120 кг",warranty:"1 год",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],notes:["На заказ из неутверждённой ткани до 7$/м без наценки. При выборе ткани дороже разница умножается на два, затем на метраж ткани и прибавляется к цене со скидкой."],link:"https://t.me/+OFelgsUk1So3ZWZi"},
+{names:"Стул Дора",type:"Стул",maker:"Yassi mebel",price:"2 300 000",fabric:"Puente",frame:"Фанера",legs:"Орех",fill:"ППУ 22 плотности",sizes:["Высота сидушки — 46 см","Ширина сидушки — 50 см","Глубина сидушки — 53 см","Высота спинки — 85 см"],load:"120 кг",warranty:"1 год",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],notes:["На заказ из неутверждённой ткани до 7$/м без наценки. При выборе ткани дороже разница умножается на два, затем на метраж ткани и прибавляется к цене со скидкой."],link:"https://t.me/+OFelgsUk1So3ZWZi"},
+{names:"Стул Люсо",type:"Стул",maker:"Yassi mebel",price:"2 100 000",fabric:"Dubai",frame:"Фанера",legs:"Карагач",fill:"ППУ 22 плотности",sizes:["Высота сидушки — 52 см","Ширина сидушки — 53 см","Глубина сидушки — 50 см","Высота спинки — 85 см"],load:"110 кг",warranty:"1 год",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],notes:["На заказ из неутверждённой ткани до 5$/м без наценки. При выборе ткани дороже разница умножается на два, затем на метраж ткани и прибавляется к цене со скидкой."],link:"https://t.me/+OFelgsUk1So3ZWZi"},
+
+// === СТОЛЫ Yassi ===
+{names:"Стол Ронда",type:"Стол",maker:"Yassi mebel",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],variants:[["Раскладной 150×80+40 см","6 800 000"],["Не раскладной 150×90 см","4 900 000"],["Круглый 100×100 см","3 900 000"]],top:"ЛМДФ 16 мм",legs:"Орех",warranty:"1 год",link:"https://t.me/+OFelgsUk1So3ZWZi"},
+
+// === Mondelux ===
+{names:"Стол Леонард",type:"Стол",maker:"Mondelux",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],variants:[["180×100 см","9 200 000"],["210×100 см","9 800 000"],["240×110 см","10 600 000"]],height:"75 см",top:"МДФ шпонированный покрытый лаком / крашенная МДФ 16 мм / МДФ 16 мм с ПВХ-плёнкой",legs:"Дуб/Бук (импорт Россия)",warranty:"1 год",notes:["Срок изготовления согласовывать с партнёром."],link:"https://t.me/+fsVhQzxkWyw0M2Ey"},
+{names:"Стул Леонард",type:"Стул",maker:"Mondelux",price:"2 900 000",frame:"Дуб/Бук (импорт Россия)",seat:"Фанера",fill:"Поролон СТ 22/40",load:"120 кг",warranty:"1 год",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],notes:["На заказ ткани до 8$/м без наценки. При выборе ткани дороже разница умножается на два и прибавляется к цене со скидкой.","Срок изготовления согласовывать с партнёром."],link:"https://t.me/+fsVhQzxkWyw0M2Ey"},
+{names:"Стул Дублин",type:"Стул",maker:"Mondelux",price:"2 400 000",frame:"Дуб/Бук (импорт Россия)",seat:"Фанера",fill:"Поролон СТ 22/40",load:"120 кг",warranty:"1 год",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],notes:["На заказ ткани до 8$/м без наценки. При выборе ткани дороже разница умножается на два и прибавляется к цене со скидкой.","Срок изготовления согласовывать с партнёром."],link:"https://t.me/+fsVhQzxkWyw0M2Ey"},
+{names:"Стул Ласкала",type:"Стул",maker:"Mondelux",price:"3 200 000",fabric:"Шторм (Ардо)",frame:"Дуб/Бук (импорт Россия)",seat:"Фанера",fill:"Поролон СТ 22/40",sizes:["Высота спинки — 93 см"],load:"130 кг",warranty:"1 год",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],notes:["На заказ ткани до 8$/м без наценки. При выборе ткани дороже разница умножается на два и прибавляется к цене со скидкой.","Срок изготовления согласовывать с партнёром."],link:"https://t.me/+fsVhQzxkWyw0M2Ey"},
+{names:"Стул Klein",type:"Стул",maker:"Mondelux",price:"2 700 000",frame:"Дуб/Бук (импорт Россия)",seat:"Фанера",fill:"Поролон СТ 22/40",load:"120 кг",warranty:"1 год",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],notes:["Ткань без наценки до 8$.","Срок изготовления согласовывать с партнёром."],link:"https://t.me/+fsVhQzxkWyw0M2Ey"},
+{names:"Кресло RichWood",type:"Кресло",maker:"Mondelux",price:"2 900 000",frame:"Дуб/Бук (импорт Россия)",seat:"Фанера",fill:"Поролон СТ 22/40",load:"120 кг",warranty:"1 год",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],notes:["Ткань без наценки до 8$.","Срок изготовления согласовывать с партнёром."],link:"https://t.me/+fsVhQzxkWyw0M2Ey"},
+{names:"Стул Deyl",type:"Стул",maker:"Mondelux",price:"3 200 000",fabric:"Шторм (Ардо)",frame:"Дуб/Бук (импорт Россия)",seat:"Фанера",fill:"Поролон СТ 22/40",sizes:["Высота спинки — 93 см"],load:"130 кг",warranty:"1 год",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],notes:["На заказ ткани до 8$/м без наценки. При выборе ткани дороже разница умножается на два и прибавляется к цене со скидкой.","Срок изготовления согласовывать с партнёром."],link:"https://t.me/+fsVhQzxkWyw0M2Ey"},
+{names:"Стол Рига",type:"Стол",maker:"Mondelux",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],variants:[["900×900 см","6 800 000"],["1100×1100 см","7 200 000"],["1600×1000 см","9 800 000"],["1800×1000 см","10 400 000"],["2000×1000 см","10 800 000"],["2200×1000 см","11 200 000"],["2400×1100 см","11 800 000"],["2700×1100 см","12 800 000"]],height:"75 см",top:"Крашенная МДФ 16 мм / МДФ 16 мм с ПВХ-плёнкой",legs:"Дуб/Бук (импорт Россия)",warranty:"1 год",notes:["Срок изготовления согласовывать с партнёром."],link:"https://t.me/+fsVhQzxkWyw0M2Ey"},
+{names:"Стол Фабрисио",type:"Стол",maker:"Mondelux",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],variants:[["160×100 см","7 600 000"],["180×100 см","8 400 000"],["200×100 см","9 200 000"],["220×100 см","9 600 000"],["240×110 см","9 800 000"]],height:"75 см",top:"Крашенная МДФ 16 мм / МДФ 16 мм с ПВХ-плёнкой",legs:"Дуб/Бук (импорт Россия)",warranty:"1 год",notes:["Срок изготовления согласовывать с партнёром."],link:"https://t.me/+fsVhQzxkWyw0M2Ey"},
+{names:"Стул Блейк",type:"Стул",maker:"Mondelux",price:"1 950 000",frame:"Бук (импорт Россия)",seat:"Фанера",fill:"Поролон СТ 22/40",load:"120 кг",warranty:"1 год",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],notes:["Ткань без наценки до 8$.","Срок изготовления согласовывать с партнёром."],link:"https://t.me/+fsVhQzxkWyw0M2Ey"},
+{names:"Стул Киото",type:"Стул",maker:"Mondelux",price:"2 100 000",frame:"Бук (импорт Россия)",seat:"Фанера",fill:"Поролон СТ 22/40",load:"120 кг",warranty:"1 год",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],notes:["Ткань без наценки до 8$.","Срок изготовления согласовывать с партнёром."],link:"https://t.me/+fsVhQzxkWyw0M2Ey"},
+
+// === Zumrad Mebel ===
+{names:"Стол Фабрисио Лайт",type:"Стол",maker:"Zumrad mebel",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],variants:[["150×85 см","7 600 000"],["190×90 см","8 400 000"],["240×110 см","9 800 000"]],frame:"Орех, Бук",top:"ЛМДФ",warranty:"1 год",link:"https://t.me/+38XRZoztjfE0OWVi"},
+{names:"Дархан-мини",type:"Стул",maker:"Zumrad Mebel",price:"1 300 000",frame:"Фанера, МДФ",legs:"Металл конус, чёрный матовый (порошковая краска)",fabric:"Рояль 2,4,5,6,9,10,12,14,15,16",fill:"Поролон 25 плотности",load:"90 кг",warranty:"6 месяцев",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],notes:["Заказываем без ножек.","Наличие ткани уточнять у Зумрат мебель.","На заказ из неутверждённой ткани до 2$/м наценка 5$. При выборе ткани дороже разница ×2 + 5$ и прибавляется к цене со скидкой."],link:"https://t.me/+38XRZoztjfE0OWVi"},
+{names:"Вермонт-мини",type:"Стул",maker:"Zumrad Mebel",price:"1 150 000",frame:"Фанера",legs:"Металл конус, чёрный матовый",fabric:"Премиум 1,2,3,25",fill:"Поролон 22 плотности",load:"90 кг",warranty:"6 месяцев",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],notes:["Заказываем без ножек.","На заказ из неутверждённой ткани до 3$/м наценка 5$. При выборе ткани дороже разница ×2 + 5$ и прибавляется к цене со скидкой."],link:"https://t.me/+38XRZoztjfE0OWVi"},
+{names:"Стол Белла",type:"Стол",maker:"Zumrad Mebel",discount:["Витрина — 40%","Склад — 50%"],variants:[["135×85 см","2 300 000"],["160×90 см","2 700 000"],["190×90 см","2 900 000"],["Круглый 85×85 см","2 200 000"],["Круглый 100×100 см","2 600 000"],["Круглый 120×120 см","2 800 000"]],top:"ЛМДФ 16 мм, торец утолщённый 32 мм (овальная и прямоугольная)",legs:"Металл конус, чёрный матовый",frame:"Металлический",warranty:"1 год",notes:["Допустимые расцветки: Белый, Уд.","На заказ брать нельзя."]},
+{names:"Стул Верона",type:"Стул",maker:"Zumrad Mebel",price:"2 100 000",fabric:"Fjord",frame:"Фанера",legs:"Твёрдые породы дерева (орех, бук — зависит от партии)",fill:"Поролон СТ 30/40",load:"120 кг",warranty:"1 год",lead:"25 дней",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],notes:["На заказ из неутверждённой ткани до 7$/м наценка 5$. При выборе ткани дороже разница ×2 + 5$ и прибавляется к цене со скидкой."],link:"https://t.me/+38XRZoztjfE0OWVi"},
+{names:"Стол Измир",type:"Стол",maker:"Zumrad Mebel",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],variants:[["150×85 см (не раскладной)","3 900 000"]],height:"75 см",top:"ЛМДФ 16 мм, торец утолщённый 32 мм",legs:"Твёрдые породы дерева (орех, бук)",mechanism:"Бабочка (Турция)",warranty:"1 год",lead:"16 дней",notes:["Допустимые расцветки: белый, коричневые (ут)."],link:"https://t.me/+38XRZoztjfE0OWVi"},
+{names:"Стол Дархан",type:"Стол",maker:"Zumrad Mebel",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],variants:[["125×75 см","3 900 000"],["147×80 см","4 800 000"],["160×90 см","5 400 000"],["200×90 см","6 600 000"],["200×100 см","6 800 000"],["240×110 см","7 600 000"]],height:"75 см",top:"ЛМДФ 16 мм, торец утолщённый 32 мм",legs:"Твёрдые породы дерева (орех, бук)",mechanism:"Бабочка (Турция)",warranty:"1 год",lead:"16 дней",notes:["Допустимые расцветки: белый, коричневые (ут)."],link:"https://t.me/+38XRZoztjfE0OWVi"},
+{names:"Стул Дархан",type:"Стул",maker:"Zumrad Mebel",price:"1 550 000",fabric:"Рояль",frame:"Фанера",legs:"Твёрдые породы дерева (орех, бук)",fill:"Поролон СТ 25/40",load:"120 кг",warranty:"1 год",lead:"16 дней",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],notes:["Наличие ткани уточнять у Зумрат мебель.","На заказ из неутверждённой ткани до 2$/м наценка 5$. При выборе ткани дороже разница ×2 + 5$ и прибавляется к цене со скидкой."],link:"https://t.me/+38XRZoztjfE0OWVi"},
+{names:"Стул Вермонт",type:"Стул",maker:"Zumrad Mebel",price:"2 100 000",fabric:"Шторм",frame:"Фанера",legs:"Твёрдые породы дерева (орех, бук)",fill:"Поролон СТ 22/40",load:"120 кг",warranty:"1 год",lead:"16 дней",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],notes:["На заказ из неутверждённой ткани до 7$/м наценка 5$. При выборе ткани дороже разница ×2 + 5$ и прибавляется к цене со скидкой."],link:"https://t.me/+38XRZoztjfE0OWVi"},
+{names:"Стол Вега",type:"Стол",maker:"Zumrad Mebel",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],variants:[["85×85 см","3 900 000"],["100×100 см","4 800 000"],["120×120 см","5 400 000"]],height:"75 см",top:"ЛМДФ 16 мм, торец утолщённый 32 мм",legs:"Твёрдые породы дерева (орех, бук)",warranty:"1 год",lead:"16 дней",notes:["Допустимые расцветки: белый, коричневые (ут)."],link:"https://t.me/+38XRZoztjfE0OWVi"},
+{names:"Стол Белла-лайт",type:"Стол",maker:"Zumrad Mebel",discount:["Витрина — 40%","Склад — 50%"],variants:[["135×85 см","1 400 000"],["160×90 см","2 200 000"],["190×90 см","2 600 000"]],top:"ЛМДФ 16 мм, торец кромка ПВХ",frame:"Металлический",legs:"Металл конус, чёрный матовый",warranty:"6 месяцев",notes:["Лидген.","На заказ брать нельзя."]},
+{names:"Стул Дархан Про",type:"Стул",maker:"Zumrad Mebel",price:"1 750 000",fabric:"Гучи, Венера",frame:"Фанера",legs:"Твёрдые породы дерева (орех, бук)",fill:"Поролон СТ 32/40",load:"130 кг",warranty:"1 год",lead:"16 дней",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],notes:["Наличие ткани уточнять у Зумрат мебель.","На заказ из неутверждённой ткани до 3$/м наценка 5$. При выборе ткани дороже разница ×2 + 5$ и прибавляется к цене со скидкой."],link:"https://t.me/+38XRZoztjfE0OWVi"},
+{names:"Гарда плюс",type:"Стул",maker:"Zumrad Mebel",price:"1 050 000",frame:"Фанера",legs:"Металл конус, чёрный матовый",fabric:"Рояль 2,4,5,6,9,10,12,14,15,16",fill:"Поролон 22 плотности",load:"90 кг",warranty:"6 месяцев",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],notes:["Заказываем без ножек.","Наличие ткани уточнять у Зумрат мебель.","На заказ из неутверждённой ткани до 3$/м наценка 5$. При выборе ткани дороже разница ×2 + 5$ и прибавляется к цене со скидкой."],link:"https://t.me/+38XRZoztjfE0OWVi"},
+{names:"Стул Дэнвер",type:"Стул",maker:"Zumrad Mebel",price:"2 400 000",fabric:"Гучи, Венера",frame:"Бук и МДФ 1,6 мм",legs:"Бук, Орех",fill:"ППУ 32 плотности в сидушках, ППУ 22 плотности в спинках",sizes:["Высота спинки — 85 см","Высота сидушки — 49 см","Глубина сидушки — 50 см"],load:"120 кг",warranty:"1 год",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],notes:["Наличие ткани уточнять у Зумрат мебель.","На заказ из неутверждённой ткани до 3$/м наценка 5$. При выборе ткани дороже разница ×2 + 5$ и прибавляется к цене со скидкой."],link:"https://t.me/+PdcWCDnVuMxlMWQy"},
+{names:"Стул Клейн Лайт",type:"Стул",maker:"Zumrad mebel",price:"2 300 000",fabric:"Венера, Gucci 3,4,16,21",frame:"Бук, Орех",seat:"МДФ и Фанера",back:"Фанера",fill:"ППУ ST 32 на сидушке, ST 22 на спинке",sizes:["Высота сидушки — 49 см","Ширина сидушки — 50 см","Глубина сидушки — 50 см","Высота спинки — 82 см"],load:"110 кг",warranty:"1 год",lead:"15 рабочих дней",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],notes:["На заказ из неутверждённой ткани до 3$/м наценка 5$. При выборе ткани дороже разница ×2 + 5$ и прибавляется к цене со скидкой."],link:"https://t.me/+38XRZoztjfE0OWVi"},
+{names:"Стол Луна",type:"Стол",maker:"Zumrad Mebel",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],variants:[["135×80 см (не раскладной)","2 400 000"]],height:"75 см",top:"ЛМДФ 16 мм, фрезерованный торец",legs:"Орех или карагач (зависит от партии)",warranty:"1 год",lead:"16 дней",notes:["Лидген.","Допустимые расцветки: белый мрамор, Уд."],link:"https://t.me/+38XRZoztjfE0OWVi"},
+{names:"Стул Луна лайт",type:"Стул",maker:"Zumrad Mebel",price:"1 250 000",fabric:"Рояль 2,4,5,6,9,10,12,14,15,16",frame:"Фанера",legs:"Орех",fill:"Поролон ППУ ST 22",sizes:["Высота сидушки — 48 см","Ширина сидушки — 50 см","Глубина сидушки — 48 см","Высота спинки — 80 см"],load:"100 кг",warranty:"1 год",lead:"16 дней",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],notes:["Наличие ткани уточнять у Зумрат мебель.","На заказ из неутверждённой ткани до 2$/м наценка 5$. При выборе ткани дороже разница ×2 + 5$ и прибавляется к цене со скидкой."],link:"https://t.me/+38XRZoztjfE0OWVi"},
+{names:"Гарда Про",type:"Стул",maker:"Зумрад",price:"1 140 000",frame:"Фанера",legs:"Металл Ø38 мм конус, чёрный матовый",fabric:"Gucci 4,5,16,21",fill:"Поролон 22 плотности",sizes:["Высота сидушки — 49 см","Ширина сидушки — 50 см","Глубина сидушки — 47 см","Высота спинки — 82 см"],load:"110 кг",warranty:"1 год",lead:"15 рабочих дней",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],notes:["Наличие ткани уточнять у поставщика."],link:"https://t.me/+38XRZoztjfE0OWVi"},
+{names:"Стул Клейн метал",type:"Стул",maker:"Zumrad",price:"1 250 000",fabric:"Gucci, Венера",frame:"Металлический",legs:"Металл конус, чёрный матовый",fill:"ППУ 22/40",load:"120 кг",warranty:"6 месяцев",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],notes:["Наличие ткани уточнять у поставщика.","На заказ из неутверждённой ткани до 3$/м наценка 5$. При выборе ткани дороже разница ×2 + 5$ и прибавляется к цене со скидкой."],link:"https://t.me/+JWMUZCQ5etI5MDNi"},
+{names:"Стул Канзас",type:"Стул",maker:"Zumrad",price:"1 050 000",fabric:"Gucci, Венера",frame:"Металлический",legs:"Металл конус, чёрный матовый",fill:"ППУ 22/40",load:"100 кг",warranty:"6 месяцев",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],notes:["Наличие ткани уточнять у поставщика.","На заказ из неутверждённой ткани до 3$/м наценка 5$. При выборе ткани дороже разница ×2 + 5$ и прибавляется к цене со скидкой."],link:"https://t.me/+JWMUZCQ5etI5MDNi"},
+{names:"Стул Спаркл",type:"Стул",maker:"Zumrad",price:"1 080 000",fabric:"Gucci, Венера",frame:"Металлический",legs:"Металл Ø38 мм конус, чёрный матовый",fill:"ППУ 22/40",load:"100 кг",warranty:"6 месяцев",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],notes:["Наличие ткани уточнять у поставщика.","На заказ из неутверждённой ткани до 3$/м наценка 5$. При выборе ткани дороже разница ×2 + 5$ и прибавляется к цене со скидкой."],link:"https://t.me/+JWMUZCQ5etI5MDNi"},
+{names:"Стол Дэрек",type:"Стол",maker:"Zumrad Mebel",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],variants:[["125×75 см","5 600 000"],["147×80 см","5 900 000"],["150×85 см","6 800 000"],["160×90 см","7 600 000"],["200×90 см","8 400 000"],["210×110 см","9 600 000"],["240×110 см","11 200 000"],["270×110 см","12 400 000"]],height:"75 см",top:"ЛМДФ 16 мм, торец утолщённый 32 мм",legs:"Твёрдые породы дерева (орех или бук)",warranty:"1 год",lead:"16 дней",notes:["Допустимые расцветки: Дуб Чарльстон, Дуб Глаудстоун."],link:"https://t.me/+38XRZoztjfE0OWVi"},
+{names:"Магнус",type:"Стол",maker:"Равиль / Зумрад",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],variants:[["240×110 см","9 600 000"],["190×90 см","8 600 000"]],top:"ЛМДФ 16 мм, торец утолщённый 32 мм (овальная)",legs:"Металл, чёрный матовый",warranty:"1 год",lead:"15–20 дней",notes:["Допустимые расцветки: Уд, белый мрамор."]},
+
+// === Другие ===
+{names:"Стул Гарда",type:"Стул",maker:"Смарт мебель",price:"760 000",frame:"Фанера",legs:"Металл конус, чёрный матовый",fabric:"Рояль (Evim) 3–16",fill:"Поролон 22 плотности",load:"80 кг",warranty:"3 месяца",discount:["Витрина — 40%","Склад — 50%"],notes:["На заказ брать нельзя.","Обязательно проверить товар на наличие брака и ознакомить клиента."]},
+{names:"Стол Франческо",type:"Стол",maker:"SEGAMA MEBEL",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],variants:[["90×140+50 см (раскладной)","9 800 000"],["110×200+50 см","13 800 000"],["120×250+50 см","15 800 000"]],height:"75 см",top:"ЛМДФ 16 мм, торец утолщённый 32 мм",legs:"Твёрдые породы дерева (орех, дуб, карагач, ясень и др.)",mechanism:"Бабочка (Турция)",warranty:"1 год",lead:"14 дней",notes:["Допустимые расцветки: все образцы от Крафтвуд Тапоич."],link:"https://t.me/+cBmVW3EwqkczYTA6"},
+{names:"Стол Уно",type:"Стол",maker:"Formwell",discount:["Витрина — 40%","Склад — 50%"],variants:[["130×70 см","2 800 000"],["160×90 см","3 800 000"]],top:"Керамогранит 1,1 см + МДФ 1 см",frame:"Металлический",legs:"Металл конус, чёрный матовый",warranty:"1 год",notes:["Допустимые расцветки: Белый Керамогранит.","Столы привозят из Китая, продаём со склада.","Срок отгрузки на наш склад — 5 дней."],link:"https://t.me/+st0D05ZHO_BkMjli"},
+{names:"Стол Вавилон 2",type:"Стол",maker:"Divanchi (фабрики Кола)",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],variants:[["200×100 см","7 200 000"]],top:"ЛМДФ 16 мм, торец фрезерованный крашенный",legs:"МДФ крашенный и покрытый лаком (д3 — чёрный)",warranty:"1 год",lead:"14 рабочих дней",notes:["Доступные цвета: Катания Тук, Инфинити чёрный, Канада мрамор."]},
+{names:"Стол Феникс",type:"Стол",maker:"Kabir Exclusive",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],variants:[["Раскладной шпон фигурный 90×160+40","9 200 000"],["Раскладной шпон стандарт 90×160+40","8 400 000"],["Раскладной крашенный 90×160+40","7 200 000"],["Раскладной ламинированный 90×160+40","6 400 000"],["Не раскладной ламинированный 160×90","3 900 000"],["Не раскладной ламинированный 140×80","3 700 000"]],legs:"Тал",warranty:"6 месяцев",lead:"10 дней",notes:["Новый механизм."],link:"https://t.me/+T5mvJUPhuXgzYTUy"},
+{names:"Стол Орсон",type:"Стол",maker:"Кабир Эксклюзив",price:"9 200 000",variants:[["200×100 см","9 200 000"]],height:"75 см",top:"ЛМДФ 16 мм, торец утолщённый 32 мм",legs:"Каркас МДФ фасад, декор панель",warranty:"1 год",lead:"15 дней",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],notes:["Допустимые расцветки: белый (крашенный) и ламинированный.","Уточнять наличие стола у поставщика!"]},
+{names:"Стол Йохан",type:"Стол",maker:"Kabir Exclusive",price:"9 600 000",variants:[["200×100 см","9 600 000"]],height:"78 см",top:"ЛМДФ 16 мм, торец утолщённый 32 мм",legs:"МДФ крашенный",warranty:"1 год",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],notes:["Допустимые расцветки: орех шпон, дуб шпон.","Уточнять наличие стола у поставщика!"],link:"https://t.me/+T5mvJUPhuXgzYTUy"},
+{names:"Стул Сантос",type:"Стул",maker:"Kabir exclusive (Китай)",price:"1 600 000",frame:"Фанера",legs:"Бук",fill:"ППУ 22 плотности",sizes:["Высота сидушки — 48 см","Ширина сидушки — 46 см","Глубина сидушки — 45 см","Высота спинки — 83 см"],load:"110 кг",warranty:"Гарантии нет",discount:["Витрина — 40%","Склад — 50%"],link:"https://t.me/+T5mvJUPhuXgzYTUy"},
+{names:"Стул Лотто",type:"Стул",maker:"Kabir exclusive (Китай)",price:"1 900 000",frame:"Фанера",legs:"Бук",fill:"ППУ 22 плотности",sizes:["Высота сидушки — 47 см","Ширина сидушки — 47 см","Глубина сидушки — 43 см","Высота спинки — 86 см"],load:"110 кг",warranty:"Гарантии нет",discount:["Витрина — 40%","Склад — 50%"],link:"https://t.me/+T5mvJUPhuXgzYTUy"},
+{names:"Стол Нола",type:"Стол",maker:"Kabir Китай",discount:["Витрина — 40%","Склад — 50%"],variants:[["140×80 см","5 800 000"]],top:"Искусственное стекло 10 мм + массив бука 20 мм",frame:"Бук",legs:"Бук",warranty:"Гарантии нет",notes:["Допустимые расцветки: Белый Керамогранит.","Столы привозят из Китая, продаём со склада.","Срок отгрузки на наш склад — 3 дня."],link:"https://t.me/+T5mvJUPhuXgzYTUy"},
+{names:"Стол Сатурн new",type:"Стол",maker:"Kabir exclusive",discount:["Витрина — 40%","Склад — 50%"],variants:[["180×90 см","9 800 000"]],top:"Керамогранит 10 мм",frame:"МДФ 40 мм",legs:"МДФ покрытые бумажной декор-плёнкой",warranty:"Гарантии нет",notes:["Столы привозят из Китая, продаём со склада.","Срок отгрузки на наш склад — 3 дня."],link:"https://t.me/+T5mvJUPhuXgzYTUy"},
+{names:"Стол Рима",type:"Стол",maker:"Kabir Exclusive",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],variants:[["160×90+40 см (раскладной)","7 600 000"]],height:"75 см",top:"Фрезерованный ЛМДФ 16 мм",legs:"Орех",mechanism:"Бабочка (Турция)",warranty:"1 год",lead:"10–15 дней",notes:["Допустимые расцветки: Ароза светлый, Орех Селект Каменный."],link:"https://t.me/+T5mvJUPhuXgzYTUy"},
+{names:"Стол Томас",type:"Стол",maker:"Kabir Exclusive",price:"9 600 000",variants:[["110×110 см","9 600 000"]],top:"Орех Шпон",frame:"Орех Шпон",warranty:"1 год",discount:["Витрина — 45%","Склад — 50%"],link:"https://t.me/+T5mvJUPhuXgzYTUy"},
+{names:"Стол Венето",type:"Стол",maker:"Kabir Exclusive",price:"33 000 000",variants:[["300×120 см","33 000 000"]],top:"МДФ панель покрытая фигурным шпоном",legs:"МДФ рифлёный покрытый матовым лаком",warranty:"1 год",lead:"15 рабочих дней",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],link:"https://t.me/+T5mvJUPhuXgzYTUy"},
+{names:"Стул Молли",type:"Стул",maker:"Kabir Exclusive",price:"2 700 000",fabric:"AVVA (Stoffa)",frame:"Металл и фанера",legs:"Орех",fill:"Поролон 28 плотности",load:"100 кг",warranty:"1 год",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],notes:["На заказ из неутверждённой ткани до 3$/м без наценки. При выборе ткани дороже разница ×2, затем на метраж и прибавляется к цене со скидкой."],link:"https://t.me/+T5mvJUPhuXgzYTUy"},
+{names:"Стул Арис",type:"Стул",maker:"Kabir Exclusive",price:"4 400 000",fabric:"AVVA (Stoffa)",frame:"Фанера покрытая фигурным шпоном. Вставка на спинке: МДФ покрытая матовым лаком",legs:"Орех, Дуб",fill:"ППУ 28",load:"100 кг",warranty:"1 год",lead:"15 дней",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],notes:["На заказ из неутверждённой ткани до 3$/м без наценки. При выборе ткани дороже разница ×2, затем на метраж и прибавляется к цене со скидкой."],link:"https://t.me/+T5mvJUPhuXgzYTUy"}
+];
+
+// ==================== СПАЛЬНЫЕ ГАРНИТУРЫ ====================
+const bedroom = [
+{
+  names: "Ассоль",
+  type: "Гарнитур",
+  maker: "Перфект мебель",
+  price: "21 000 000",
+  discount: ["Со склада и на заказ — 30%"],
+  notes: [
+    "С витрины не продавать!",
+    "Доставка по Ташкенту: Бесплатная",
+    "Подъём: каждый этаж 30 000 сум",
+    "Если клиент хочет приобрести комплект без одного элемента — всё считается по отдельности!"
+  ],
+  parts: [
+    ["Шкаф", "8 600 000"],
+    ["Комод", "4 600 000"],
+    ["Тумба 1 шт", "1 200 000"],
+    ["Кровать", "7 200 000"]
+  ],
+  partsDiscount: "25%",
+  delivery: [
+    ["Шкаф", "500 000"],
+    ["Кровать", "300 000"],
+    ["Комод", "200 000"],
+    ["Тумбочка 1 шт", "100 000"],
+    ["За каждый этаж", "+20 000"]
+  ],
+  sizes: [
+    "Кровать с п/м: размер по матрасу 200×180, высота изголовья 120, общий габарит 212×210",
+    "Шкаф: 229×223 см, глубина 57 см",
+    "Комод: 124×90 (68) см, глубина 46 см",
+    "Тумбочка: 55×40, высота 46–56 см"
+  ],
+  materials: "Корпус: Российский ЛМДФ. Зеркала: Россия Nikon. Петли: немецкие Tallsen. Фурнитура: Турция. Механизмы: немецкие Tandem. Ножки: Турция.",
+  warranty: "1 год (дверные механизмы, механизмы кровати, петли, механизмы тандем)",
+  link: "https://t.me/+vjnIN5izHydkZDM6"
+},
+{
+  names: "Лорен",
+  type: "Гарнитур",
+  maker: "Перфект мебель",
+  price: "22 400 000",
+  discount: ["Со склада и на заказ — 30%"],
+  notes: [
+    "С витрины не продавать!",
+    "Доставка по Ташкенту: Бесплатная",
+    "Подъём: каждый этаж 30 000 сум",
+    "Доставка и подъём считается отдельно",
+    "Если клиент хочет приобрести комплект без одного элемента — всё считается по отдельности!"
+  ],
+  parts: [
+    ["Шкаф", "9 100 000"],
+    ["Кровать", "7 600 000"],
+    ["Комод", "4 800 000"],
+    ["Тумбочка 1 шт", "1 300 000"]
+  ],
+  partsDiscount: "25%",
+  delivery: [
+    ["Шкаф", "500 000"],
+    ["Кровать", "300 000"],
+    ["Комод", "200 000"],
+    ["Тумбочка 1 шт", "100 000"],
+    ["За каждый этаж", "+20 000"]
+  ],
+  sizes: [
+    "Кровать с п/м: размер по матрасу 200×180, общий габарит 218×207",
+    "Шкаф: 220×230, глубина 63",
+    "Комод: 178×110×130, глубина 45",
+    "Тумба: 55/40, высота 50"
+  ],
+  materials: "Корпус: Российский ЛМДФ. Зеркала: Россия Nikon. Петли: немецкие Tallsen. Фурнитура: Турция. Механизмы: немецкие Tandem. Ножки: фабричные (Уз).",
+  warranty: "1 год",
+  link: "https://t.me/+MASq1LHv4KkxZTFi"
+},
+{
+  names: "Мёрфи",
+  type: "Гарнитур",
+  maker: "Перфект мебель",
+  price: "28 200 000",
+  discount: ["Со склада и на заказ — 34%"],
+  notes: [
+    "С витрины не продавать!",
+    "Кровать на выбор: Милан / Нордис",
+    "Доставка по Ташкенту: Бесплатно",
+    "Подъём: 30 000 сум / этаж",
+    "Срок изготовления: 15 рабочих дней"
+  ],
+  parts: [
+    ["Шкаф", "10 400 000"],
+    ["Шкаф (2х)", "3 800 000"],
+    ["Шкаф (2х-стекло)", "4 200 000"],
+    ["Комод", "4 900 000"],
+    ["Тумба 1 шт", "1 400 000"]
+  ],
+  partsDiscount: "25%",
+  delivery: [
+    ["Шкаф", "500 000"],
+    ["Кровать", "300 000"],
+    ["Комод", "200 000"],
+    ["Тумба", "100 000"],
+    ["Подъём", "+20 000 / этаж"]
+  ],
+  sizes: [
+    "Шкаф: 220×60×270 см (модуль 90)",
+    "Трюмо: 172×50×130 см",
+    "Тумба: 44×44×60 см",
+    "Кровать: 225×245 см"
+  ],
+  materials: "Корпус: ЛДСП Ultradecor. Зеркала: Россия Nikon. Петли: немецкие Tallsen. Фурнитура: МДФ крашенный / Турция. Механизмы: немецкие Tandem.",
+  warranty: "1 год (механизмы)",
+  link: "https://t.me/+MASq1LHv4KkxZTFi"
+},
+{
+  names: "Ливен",
+  type: "Гарнитур",
+  maker: "Перфект мебель",
+  price: "26 800 000",
+  discount: ["Со склада и на заказ — 30%"],
+  notes: [
+    "С витрины не продавать!",
+    "Доставка по Ташкенту: Бесплатная",
+    "Подъём: каждый этаж 30 000 сум",
+    "Доставка и подъём считается отдельно"
+  ],
+  parts: [
+    ["Шкаф", "11 600 000"],
+    ["Комод", "5 300 000"],
+    ["Тумба 1 шт", "1 700 000"],
+    ["Кровать", "7 800 000"],
+    ["Шкаф 4х", "7 200 000"],
+    ["Шкаф боковой модуль", "3 200 000"]
+  ],
+  partsDiscount: "25%",
+  delivery: [
+    ["Шкаф", "500 000"],
+    ["Кровать", "300 000"],
+    ["Комод", "200 000"],
+    ["Тумбочка 1 шт", "100 000"],
+    ["За каждый этаж", "+20 000"]
+  ],
+  sizes: [
+    "Тумбочка: глубина 40, высота 50, ширина 56",
+    "Комод: высота 180, глубина 45, ширина 130",
+    "Шкаф: 270 / боковые секции 45 / средняя 180, глубина 55, высота 220",
+    "Кровать: общие размеры 220/200, изголовье 235"
+  ],
+  materials: "Корпус: Российский ЛМДФ. Зеркала: Россия Nikon. Петли: немецкие Tallsen. Фурнитура: Турция. Механизмы: немецкие Tandem. Ножки: металл с аквапринтом.",
+  warranty: "1 год (механизмы)",
+  link: "https://t.me/+MASq1LHv4KkxZTFi"
+},
+{
+  names: "Фрея",
+  type: "Гарнитур",
+  maker: "Перфект мебель",
+  price: "31 200 000",
+  discount: ["Скидка 34%"],
+  notes: [
+    "С витрины не продавать!",
+    "Кровать на выбор: Милан-2 / Милан / Нордис",
+    "Доставка по Ташкенту: Бесплатная",
+    "Подъём: каждый этаж 30 000 сум",
+    "Доставка и подъём считается отдельно"
+  ],
+  parts: [
+    ["Шкаф", "11 600 000"],
+    ["Шкаф (2х 90 см)", "4 200 000"],
+    ["Комод", "5 300 000"],
+    ["Тумба 1 шт", "1 500 000"]
+  ],
+  partsDiscount: "25%",
+  delivery: [
+    ["Шкаф", "500 000"],
+    ["Кровать", "300 000"],
+    ["Комод", "200 000"],
+    ["Тумбочка 1 шт", "100 000"],
+    ["За каждый этаж", "+20 000"]
+  ],
+  materials: "Корпус: ЛДСП EGGER. Зеркала: Россия Nikon. Петли: немецкие Tallsen. Фурнитура: МДФ крашенный. Механизмы: немецкие Tandem.",
+  warranty: "1 год",
+  link: "https://t.me/+MASq1LHv4KkxZTFi"
+},
+{
+  names: "Лилия",
+  type: "Гарнитур",
+  maker: "Перфект мебель",
+  price: "32 400 000",
+  discount: ["Скидка 30%"],
+  notes: [
+    "С витрины не продавать!",
+    "Кровать на выбор: Милан / Нордис",
+    "Доставка по Ташкенту: Бесплатно",
+    "Подъём: 30 000 сум / этаж"
+  ],
+  parts: [
+    ["Шкаф", "11 800 000"],
+    ["Комод", "6 800 000"],
+    ["Тумбочки", "1 700 000"],
+    ["Кровать", "8 600 000"]
+  ],
+  delivery: [
+    ["Шкаф", "500 000"],
+    ["Кровать", "300 000"],
+    ["Комод", "200 000"],
+    ["Тумба", "100 000"]
+  ],
+  sizes: [
+    "Шкаф: 225×60×250 см",
+    "Боковая секция: 225×60×84 см",
+    "Трюмо: 174×48×133 см",
+    "Тумба: 47×43×55 см",
+    "Кровать: изголовье 255×122 см, длина 215 см, ширина 194 см"
+  ],
+  materials: "Корпус и фасад: Ultradecor (ЛДСП). Зеркала: Россия Nikon. Петли: немецкие Tallsen. Фурнитура: турецкие / МДФ крашенный. Механизмы: немецкие Tandem.",
+  warranty: "1 год",
+  link: "https://t.me/+MASq1LHv4KkxZTFi"
+},
+{
+  names: "Стелла",
+  type: "Гарнитур",
+  maker: "Перфект мебель",
+  price: "35 200 000",
+  discount: ["Скидка 30%"],
+  notes: [
+    "С витрины не продавать!",
+    "Кровать на выбор: Милан-2 / Нордис / Милан",
+    "Доставка по Ташкенту: Бесплатная",
+    "Подъём: каждый этаж 30 000 сум",
+    "Если клиент хочет приобрести комплект без одного элемента — всё считается по отдельности!"
+  ],
+  parts: [
+    ["Шкаф", "13 800 000"],
+    ["Комод", "5 800 000"],
+    ["Тумба 1 шт", "1 700 000"]
+  ],
+  partsDiscount: "25%",
+  delivery: [
+    ["Шкаф", "500 000"],
+    ["Кровать", "300 000"],
+    ["Комод", "200 000"],
+    ["Тумбочка 1 шт", "100 000"],
+    ["За каждый этаж", "+20 000"]
+  ],
+  sizes: [
+    "Шкаф: 270×220 см, глубина 61 см",
+    "Комод: 130×85 см (173), глубина 50 см",
+    "Тумбочка: 60 см, высота 45 см, глубина 48 см"
+  ],
+  materials: "Корпус: Российский ЛМДФ. Фасады: МДФ с ПВХ-плёнкой. Зеркала: Россия Nikon. Петли: немецкие Tallsen. Фурнитура: Турция. Механизмы: немецкие Tandem.",
+  warranty: "1 год (дверные механизмы, механизмы кровати, петли и тандемные системы)",
+  link: "https://t.me/+MASq1LHv4KkxZTFi"
+},
+{
+  names: "Лия",
+  type: "Гарнитур",
+  maker: "Перфект мебель",
+  price: "24 000 000",
+  discount: ["Скидка 30%"],
+  notes: [
+    "С витрины не продавать!",
+    "Доставка по Ташкенту: Бесплатная",
+    "Подъём: каждый этаж 30 000 сум",
+    "Если клиент хочет приобрести комплект без одного элемента — всё считается по отдельности!"
+  ],
+  delivery: [
+    ["Шкаф", "500 000"],
+    ["Кровать", "300 000"],
+    ["Комод", "200 000"],
+    ["Тумбочка 1 шт", "100 000"],
+    ["За каждый этаж", "+20 000"]
+  ],
+  sizes: [
+    "Кровать с п/м: размер по матрасу 200×180, высота изголовья 122 см, общий габарит 213×215 см",
+    "Шкаф: 229×223 см, глубина 57 см",
+    "Комод: высота 84/167 см, глубина 45 см, ширина 123 см",
+    "Тумбочка: 55×40, высота 49 см"
+  ],
+  materials: "Корпус: Российский ЛМДФ. Фасад: МДФ с ПВХ-плёнкой (Frentis). Зеркала: Россия Nikon. Петли: немецкие Tallsen. Фурнитура: Турция. Механизмы: немецкие Tandem. Ножки: крашенные металлические.",
+  warranty: "1 год (механизмы кровати, петли, механизмы тандем)",
+  link: "https://t.me/+MASq1LHv4KkxZTFi"
+},
+{
+  names: "Эмми",
+  type: "Гарнитур",
+  maker: "Перфект мебель",
+  price: "32 500 000",
+  discount: ["Скидка 30%"],
+  notes: [
+    "С витрины не продавать!",
+    "Доставка по Ташкенту: Бесплатная",
+    "Подъём: каждый этаж 30 000 сум",
+    "Если клиент хочет приобрести комплект без одного элемента — всё считается по отдельности!"
+  ],
+  parts: [
+    ["Шкаф", "14 000 000"],
+    ["Комод", "6 500 000"],
+    ["Тумба 1 шт", "2 500 000"],
+    ["Кровать", "9 500 000"]
+  ],
+  partsDiscount: "30%",
+  delivery: [
+    ["Шкаф", "500 000"],
+    ["Кровать", "300 000"],
+    ["Комод", "200 000"],
+    ["Тумбочка 1 шт", "100 000"],
+    ["За каждый этаж", "+20 000"]
+  ],
+  sizes: [
+    "Кровать с п/м: размер по матрасу 200×180 см, высота изголовья 120×315 см, основание 213×190 см",
+    "Шкаф: 220×270 см, глубина 60 см",
+    "Комод: 172×130 см, глубина 47 см, высота до зеркала 85 см",
+    "Тумбочка: 50×60×42 см"
+  ],
+  materials: "Корпус: Российский ЛМДФ. Фасад: МДФ с ПВХ-плёнкой. Зеркала: Россия Nikon. Петли: немецкие Tallsen. Фурнитура: Турция. Механизмы: немецкие Tandem. Ножки: крашенные металлические.",
+  warranty: "1 год (механизмы кровати, петли, механизмы тандем)",
+  link: "https://t.me/+MASq1LHv4KkxZTFi"
+},
+{
+  names: "Бали",
+  type: "Гарнитур",
+  maker: "Перфект мебель",
+  price: "35 500 000",
+  discount: ["Скидка 30%"],
+  notes: [
+    "С витрины не продавать!",
+    "Доставка по Ташкенту: Бесплатная",
+    "Подъём: каждый этаж 30 000 сум",
+    "Доставка и подъём считается отдельно"
+  ],
+  parts: [
+    ["Шкаф", "13 800 000"],
+    ["Комод", "6 200 000"],
+    ["Тумба 1 шт", "1 900 000"],
+    ["Кровать", "10 800 000"],
+    ["Честер", "4 200 000"]
+  ],
+  partsDiscount: "30%",
+  delivery: [
+    ["Шкаф", "500 000"],
+    ["Кровать", "300 000"],
+    ["Комод", "200 000"],
+    ["Тумбочка 1 шт", "100 000"],
+    ["За каждый этаж", "+20 000"]
+  ],
+  sizes: [
+    "Шкаф: 230×260×60",
+    "Кровать: изголовье 124×262, общие габариты 215×200, газлифты 1200 Н",
+    "Трюмо: 175×145×48",
+    "Тумба: 46×60×46",
+    "Честер: 110×70×50"
+  ],
+  materials: "Корпус: ЛМДФ. Зеркала: Россия. Петли: немецкие Hettich. Фурнитура: Турция. Механизмы: немецкие Hettich.",
+  warranty: "1 год (механизмы кровати, петли, механизмы тандем)",
+  link: "https://t.me/+MASq1LHv4KkxZTFi"
+}
+];
+
+// ==================== ДИВАНЫ ====================
+const sofas = [
+{names:"Оливер (14м)",type:"Диван",maker:"Common Mebel",price:"9 400 000",fabric:"Венера",frame:"МДФ 16 мм, сосновый брус",mechanism:"В аллигаторе отсек для хранения. Механизм открытия — пружинный (Китай премиум)",fill:"Сидушка: зависимый пружинный блок, поролон 22 плотности. Подушки: синтепон",feature:"Универсальный диван, углы можно менять",warranty:"На наполнение 1 год",lead:"10–15 рабочих дней",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],notes:["На заказ из неутверждённой ткани до 2,5$/м без наценки. При выборе ткани дороже разница ×2, затем на метраж и прибавляется к цене со скидкой."],link:"https://t.me/+zeMYm7S1iM01ODUy"},
+{names:"Бруклин Про (угловой, 14м)",type:"Диван",maker:"Толиб ака",price:"11 700 000",fabric:"KSW2603 (Эвим)",frame:"ЛМДФ панели, сосновый брус, металлический профиль, HDF панели",mechanism:"Петли с доводчиками (Байфу Китай), газлифты (Marsan Турция), дельфин (Китай), пружинный блок (Россия)",fill:"Нижний слой: независимый пружинный блок 10 см. Средний: ППУ-ST 25/36 4 см. Верхний: синтепон. Подушки: холлофайбер + ППУ стружка",warranty:"Каркас/ножки/механизмы 1 год, наполнитель 1 год, ткань 6 месяцев",lead:"25 рабочих дней",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],notes:["Лидген. Срок изготовления 25 дней.","Из неутверждённой ткани на заказ брать нельзя."],link:"https://t.me/+N9zSQhlZZfAyM2Ni"},
+{names:"Бруклин Бэст (угловой, 14м)",type:"Диван",maker:"Толиб ака",price:"15 900 000",fabric:"KSW2603 (Эвим)",frame:"ЛМДФ панели, сосновый брус, металлический профиль, HDF панели",mechanism:"Петли с доводчиками (Байфу Китай), газлифты (Marsan Турция), дельфин (Китай)",fill:"Нижний слой: ППУ ST 30/40 10 см. Верхний: S-30/30 4 см. Подушки: холлофайбер + ППУ стружка",warranty:"Каркас/ножки/механизмы 1 год, наполнитель 1 год, ткань 6 месяцев",lead:"25 рабочих дней",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],notes:["Лидген. Срок изготовления 25 дней.","Из неутверждённой ткани на заказ брать нельзя."],link:"https://t.me/+N9zSQhlZZfAyM2Ni"},
+{names:"Манхеттен Про",type:"Диван",maker:"Толиб ака",fabric:"Diosa (Ardo)",frame:"ЛМДФ панели, сосновый брус, металлический профиль, HDF панели",fill:"Нижний слой: НПБ 10 см. Средний: ST-30/40 4 см. Верхний: прослойка синтепона. Подушки: SS 20/15 6 см",warranty:"Каркас/ножки/механизмы 1 год, наполнитель 1 год, ткань 1 год",lead:"15 рабочих дней",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],variants:[["Прямой (13м)","11 600 000"],["Угловой (14м)","17 200 000"],["С доп. секцией (16м)","22 400 000"],["XXL (24м)","29 600 000"]],notes:["На заказ из неутверждённой ткани до 6$/м без наценки. При выборе ткани дороже разница ×2, затем на метраж и прибавляется к цене со скидкой."],link:"https://t.me/+N9zSQhlZZfAyM2Ni"},
+{names:"Манхеттен Бэст",type:"Диван",maker:"Толиб ака",fabric:"Мистерио",frame:"ЛМДФ панели, сосновый брус, металлический профиль, HDF панели",fill:"Нижний слой: ST-30/40 10 см. Верхний: S-35/30 4 см + прослойка синтепона. Подушки: SS 20/15 6 см",warranty:"Каркас/ножки/механизмы 2 года, наполнитель 2 года, ткань 1 год",lead:"15 рабочих дней",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],variants:[["Прямой (13м)","15 200 000"],["Угловой (14м)","19 600 000"],["С доп. секцией (16м)","25 200 000"],["XXL (24м)","34 800 000"]],notes:["На заказ из неутверждённой ткани до 6$/м без наценки. При выборе ткани дороже разница ×2, затем на метраж и прибавляется к цене со скидкой."],link:"https://t.me/+N9zSQhlZZfAyM2Ni"},
+{names:"Манхеттен Эксклюзив",type:"Диван",maker:"Толиб ака",fabric:"Пуэнте, Кремона",frame:"ЛМДФ панели, сосновый брус, металлический профиль, HDF панели",fill:"Нижний слой: ST-30/40 10 см. Верхний: LR40/20 (мемори) 4 см + прослойка синтепона. Подушки: SS 20/15 6 см",warranty:"Каркас/ножки/механизмы 2 года, наполнитель 2 года, ткань 1 год",lead:"15 рабочих дней",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],variants:[["Прямой (13м)","18 400 000"],["Угловой (14м)","24 800 000"],["С доп. секцией (16м)","29 600 000"],["XXL (24м)","39 200 000"]],notes:["На заказ из неутверждённой ткани до 7$/м без наценки. При выборе ткани дороже разница ×2, затем на метраж и прибавляется к цене со скидкой."],link:"https://t.me/+N9zSQhlZZfAyM2Ni"},
+{names:"Байредо Про",type:"Диван",maker:"Толиб ака",fabric:"Мистерио (Ardo)",frame:"ЛМДФ панели, сосновый брус, металлический профиль, HDF панели",fill:"Нижний слой: НПБ 10 см. Средний: HL4065 4 см. Верхний: прослойка синтепона. Подушки: S 20/15 14 см",warranty:"Каркас/ножки/механизмы 2 года, наполнитель 2 года, ткань 1 год",lead:"15 рабочих дней",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],variants:[["Угловой","23 600 000"],["С доп. секцией","29 200 000"]],notes:["На заказ из неутверждённой ткани до 6$/м без наценки. При выборе ткани дороже разница ×2, затем на метраж и прибавляется к цене со скидкой."],link:"https://t.me/+N9zSQhlZZfAyM2Ni"},
+{names:"Байредо Бэст",type:"Диван",maker:"Толиб ака",fabric:"Шторм",frame:"ЛМДФ панели, сосновый брус, металлический профиль, HDF панели",fill:"Нижний слой: HL-40/65 6 см. Средний: S-35/30 4 см. Верхний: HR-30/35 4 см. Подушки: S-20/15 14 см",warranty:"Каркас/ножки/механизмы 2 года, наполнитель 2 года, ткань 1 год",lead:"15 рабочих дней",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],variants:[["Угловой","27 600 000"],["С доп. секцией","32 800 000"]],notes:["На заказ из неутверждённой ткани до 7$/м без наценки. При выборе ткани дороже разница ×2, затем на метраж и прибавляется к цене со скидкой."],link:"https://t.me/+N9zSQhlZZfAyM2Ni"},
+{names:"Байредо Эксклюзив",type:"Диван",maker:"Толиб ака",fabric:"Такт (Союз-М)",frame:"ЛМДФ панели, сосновый брус, металлический профиль, HDF панели",fill:"Нижний слой: HL-40/65 6 см. Средний: S-35/30 4 см. Верхний: LR-40/20 4 см. Подушки: S-20/15 14 см",warranty:"Каркас/ножки/механизмы 3 года, наполнитель 3 года, ткань 1 год",lead:"15 рабочих дней",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],variants:[["Угловой (14м)","31 600 000"],["С доп. секцией (16м)","39 200 000"]],notes:["На заказ из неутверждённой ткани до 10,6$/м без наценки. При выборе ткани дороже разница ×2, затем на метраж и прибавляется к цене со скидкой."],link:"https://t.me/+N9zSQhlZZfAyM2Ni"},
+{names:"Нита",type:"Диван",maker:"Диванчи Кола",fabric:"Мистерио 3, 80, 82 / Puente 80 / Кремона 04",frame:"Фанера, HDF панели, ножки Дуб",mechanism:"Откидные спинки (Турция)",fill:"Сидушка: корсажная лента + ППУ-ST 30/40 8 см + ППУ-HR 30/30 6 см + синтепон. Спинка: ППУ-ST 30/40 2 см + ППУ-SS 20/15 6 см",warranty:"Каркас/механизмы 10 лет, наполнитель 2 года, ткань 1 год",lead:"16 рабочих дней",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],variants:[["Угловой (15м)","32 800 000"],["С доп. секцией (17м)","39 200 000"],["Пуфик 80×70 см","5 600 000"]],notes:["Из неутверждённой ткани на заказ брать нельзя."]},
+{names:"Бакстер Лайт (18м)",type:"Диван",maker:"Фабрика Кола",price:"11 900 000",fabric:"Венера",frame:"Фанера, ЛМДФ, ХДФ, брус",fill:"Корсажная лента, независимый пружинный блок, ППУ EL22/40. Подушки: синтепон",warranty:"Ткань 3 мес., наполнитель 6 мес., каркас 1 год",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],notes:["На заказ из неутверждённой ткани брать нельзя.","Сидушки съёмные (есть возможность заменить на новую)."]},
+{names:"Бакстер Про (18м)",type:"Диван",maker:"Фабрика Кола",price:"17 200 000",fabric:"Fjort",frame:"Фанера, ЛМДФ, ХДФ, брус",fill:"Корсажная лента, независимый пружинный блок, ППУ EL28/40. Подушки: синтепон",warranty:"Ткань 6 мес., наполнитель 1 год, каркас 2 года",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],notes:["На заказ из неутверждённой ткани брать нельзя.","Сидушки съёмные."]},
+{names:"Бакстер Бэст (18м)",type:"Диван",maker:"Фабрика Кола",price:"23 600 000",fabric:"Мистерио",frame:"Фанера, ЛМДФ, ХДФ, брус",fill:"Корсажная лента, независимый пружинный блок, ППУ ST 30/40 + HR 30/30. Подушки: синтепон",warranty:"Ткань 2 года, наполнитель 2 года, каркас 3 года",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],notes:["На заказ из неутверждённой ткани брать нельзя.","Сидушки съёмные."]},
+{names:"Пума Лайт (8м)",type:"Диван",maker:"Кола",price:"9 200 000",fabric:"Венера",frame:"Фанера + стальные профильные трубы",fill:"Корсажная лента, ППУ-EL22/40 12 см. Подушки: синтепон",warranty:"Ткань 3 мес., наполнитель 6 мес., каркас 1 год",lead:"10–15 дней",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],notes:["Лидген. Срок изготовления 25 дней (уточнять).","Из неутверждённой ткани на заказ брать нельзя.","Сидушки съёмные. Ножки пластиковые. Подлокотники крепятся болтами."]},
+{names:"Пума Про (8м)",type:"Диван",maker:"Кола",price:"11 900 000",fabric:"Fjord",frame:"Фанера + стальные профильные трубы",fill:"Корсажная лента, ППУ-EL28/40 12 см. Подушки: синтепон",warranty:"Ткань 6 мес., наполнитель 1 год, каркас 2 года",lead:"10–15 дней",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],notes:["Из неутверждённой ткани на заказ брать нельзя.","Сидушки съёмные."]},
+{names:"Пума Бэст (8м)",type:"Диван",maker:"Кола",price:"15 600 000",fabric:"Мистерио",frame:"Фанера + стальные профильные трубы",fill:"Корсажная лента, ППУ ST 30/40 8 см + HR 30/30 4 см. Подушки: ППУ super soft",warranty:"Ткань 1 год, наполнитель 2 года, каркас 3 года",lead:"10–15 дней",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],notes:["Из неутверждённой ткани на заказ брать нельзя.","Сидушки съёмные."]},
+{names:"Оникс",type:"Диван",maker:"Кола",fabric:"Лайт — Венера; Про — Fjord; Бэст — Мистерио",frame:"Фанера + стальные профильные трубы",fill:"Лайт: корсажная лента, ППУ-EL22/40 12 см. Подушки: синтепон. Про: корсажная лента, ППУ-EL28/40 12 см. Подушки: синтепон. Бэст: корсажная лента, ППУ ST 30/40 8 см + HR 30/30 4 см. Подушки: ППУ super soft",warranty:"Лайт: ткань 3 мес., наполнитель 6 мес., каркас 1 год. Про: ткань 6 мес., наполнитель 1 год, каркас 2 года. Бэст: ткань 1 год, наполнитель 2 года, каркас 3 года",lead:"10–15 дней",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],variants:[["Оникс Лайт (10м)","11 200 000"],["Оникс Про (10м)","15 900 000"],["Оникс Бэст (10м)","19 600 000"]],notes:["Характеристики каждой версии соответствуют одноимённой версии дивана Пума.","Сидушки съёмные."]},
+{names:"Миллениум Мини (16м)",type:"Диван",maker:"Common Mebel",price:"9 400 000",fabric:"PREMIUM (STOFFA)",frame:"ДСП панели, HDF панели, сосновый брус",mechanism:"В пуфике отсек для хранения. Механизм открытия — пружинный",fill:"Зависимый пружинный блок, прослойка войлок, ППУ 19/40 6 см. Подушки: синтепон",warranty:"Гарантии нет",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],notes:["На заказ из неутверждённой ткани до 2$/м без наценки.","При узком дверном проёме разборка угловой секции — 350 000 сум. Минимальный проём 80 см."],link:"https://t.me/+zeMYm7S1iM01ODUy"},
+{names:"Миллениум Раскладной (18м)",type:"Диван",maker:"Common Mebel",price:"11 600 000",fabric:"Венера (Evim)",frame:"ДСП панели, HDF панели, сосновый брус",mechanism:"В пуфике отсек для хранения. Механизм открытия — пружинный",fill:"Зависимый пружинный блок, прослойка войлок, ППУ 19/40 6 см. Подушки: синтепон",warranty:"Гарантии нет",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],notes:["На заказ из неутверждённой ткани до 3$/м без наценки.","При узком дверном проёме разборка угловой секции — 350 000 сум. Минимальный проём 80 см."],link:"https://t.me/+zeMYm7S1iM01ODUy"},
+{names:"Миллениум Плюс (16м)",type:"Диван",maker:"Common Mebel",price:"13 400 000",fabric:"Авва",frame:"МДФ панели, HDF панели, сосновый брус",fill:"Зависимый пружинный блок, прослойка войлок, ППУ 25/40 6 см. Подушки: синтепон",warranty:"1 год",lead:"10–15 дней",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],sizes:["Общие габариты 280×220 см","Угловая часть 98×98 см","Короткая секция 120 см","Длинная секция 180 см","Глубина посадочного места 65 см","Высота посадочного места 44 см","Высота спинки от пола 79 см","Пуфик 120×75 см"],notes:["На заказ из неутверждённой ткани до 4,5$/м без наценки.","При узком дверном проёме разборка угловой секции — 350 000 сум. Минимальный проём 80 см."],link:"https://t.me/+zeMYm7S1iM01ODUy"},
+{names:"Миллениум Бэст (16м)",type:"Диван",maker:"Нусрат ака / Common Mebel",price:"19 200 000",fabric:"Кремона, Дубай, TS 1569",frame:"МДФ панели, HDF панели, сосновый брус",mechanism:"В пуфике и в коротком модуле отсеки для хранения. Механизм открытия — пружинный (Китай)",fill:"1-слой: ППУ 28/42 8 см. 2-слой: HR 30/35 4 см. 3-слой: ППУ 22/15 4 см, простёганный с тканью",warranty:"1 год",lead:"10–15 дней",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],notes:["На заказ из неутверждённой ткани до 5,5$/м без наценки.","При узком дверном проёме разборка угловой сеции — 350 000 сум. Минимальный проём 80 см."],link:"https://t.me/+zeMYm7S1iM01ODUy"},
+{names:"Селин (диван + 2 кресла, 20м)",type:"Диван",maker:"Sof Mebel",price:"33 600 000",fabric:"Фьорд 010, 290, 990, 996",frame:"Брус таврико, фанера, МДФ, ДСП. Ножки: орех / чинар / карагач",fill:"Корсажная лента, ППУ 28. Подушки/спинки/подлокотники: холлофайбер",lead:"10 дней",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],parts:[["Диван (10,5м)","19 200 000"],["Кресло (4,5м)","7 800 000"]],notes:["С витрины по отдельности не продавать.","Остальные расцветки каталога с наценкой: диван 450 000 / кресло 250 000.","На заказ из неутверждённой ткани до 6$/м без наценки."],link:"https://t.me/+EwzuXQv5j6VlZDZi"},
+{names:"Диона XXL (32м)",type:"Диван",maker:"Sof Mebel",price:"37 200 000",fabric:"Рояль",frame:"Брус таврико, фанера, МДФ, ДСП. Ножки: орех / чинар / карагач",fill:"Корсажная лента, ППУ 28/36. Подушки/спинки/подлокотники: холлофайбер",lead:"10 дней",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],parts:[["2-местная секция с подлокотником 210 см","12 800 000"],["Угловая секция 110 см","6 200 000"],["Доп. секция 97 см","5 600 000"],["Пуфик 80×60 см","2 400 000"]],sizes:["Размер: 420/320 см","Пуфик 65/80 см"],notes:["Из ткани Дискавери считать с наценкой.","С витрины по отдельности продавать нельзя.","Если клиент хочет комплект без одного элемента — считается по отдельности.","На заказ из неутверждённой ткани до 2$/м без наценки."],link:"https://t.me/+EwzuXQv5j6VlZDZi"},
+{names:"Селин XXL (30м)",type:"Диван",maker:"Sof Mebel",price:"53 600 000",fabric:"Fjord 010, 290, 990, 996",frame:"Брус таврико, фанера, МДФ, ДСП. Ножки: орех / чинар / карагач",fill:"Корсажная лента, ППУ 28. Подушки/спинки/подлокотники: холлофайбер",lead:"10 дней",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],parts:[["2-местная секция с подлокотником","17 800 000"],["Угловая секция","8 600 000"],["Доп. секция","7 600 000"],["Пуфик 80×60 см","2 900 000"]],notes:["С витрины по отдельности продавать нельзя.","Остальные расцветки каталога с наценкой 1 600 000.","На заказ из неутверждённой ткани до 6$/м без наценки."],link:"https://t.me/+EwzuXQv5j6VlZDZi"},
+{names:"Сара (диван + 2 кресла, 19м)",type:"Диван",maker:"Sof Mebel",price:"25 200 000",fabric:"Рояль",frame:"Брус таврико, фанера, МДФ, ДСП. Ножки: орех / чинар / карагач",fill:"Корсажная лента, ППУ 28. Подушки/спинки/подлокотники: холлофайбер",lead:"10 дней",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],parts:[["Диван (10,5м)","13 600 000"],["Кресло (4,5м)","5 800 000"]],notes:["Из ткани Дискавери считать с наценкой.","С витрины по отдельности не продавать.","На заказ из неутверждённой ткани до 2$/м без наценки."],link:"https://t.me/+EwzuXQv5j6VlZDZi"},
+{names:"Диона (угловая, 16,5м)",type:"Диван",maker:"Sof Mebel",price:"23 200 000",fabric:"Рояль",frame:"Брус таврико, фанера, МДФ, ДСП. Ножки: орех / чинар / карагач",fill:"Корсажная лента, ППУ 28. Подушки/спинки/подлокотники: холлофайбер",lead:"10 дней",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],notes:["Из ткани Дискавери считать с наценкой.","На заказ из неутверждённой ткани до 2$/м без наценки."],link:"https://t.me/+EwzuXQv5j6VlZDZi"},
+{names:"Джеймс",type:"Диван",maker:"Sof Mebel",frame:"Брус таврико, МДФ, ДСП. Ножки: орех / чинар / карагач",fill:"Сидушки: корсажная лента + ППУ 28. Спинка и подлокотники: ППУ 19 плотности",lead:"12 дней",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],variants:[["Угловой (13м+1м декор)","23 200 000"],["С доп. секцией (17м+1м)","27 600 000"],["XXL (22м)","39 200 000"]],sizes:["Размер 270×175 см","Пуфик 77×74 см"],notes:["На заказ из неутверждённой ткани до 6$/м без наценки."],link:"https://t.me/+EwzuXQv5j6VlZDZi"},
+{names:"Болонья (13м)",type:"Диван",maker:"Ихлос мебель",price:"24 800 000",fabric:"Дубай",frame:"Фанера, HDF панели, ножки чинар",mechanism:"Откидные спинки (Турция)",fill:"Сидушка: корсажная лента + ППУ-ST28/42 10 см + ППУ-ST28/42 4 см + синтепон. Спинка: холлофайбер",warranty:"1 год",lead:"16 рабочих дней",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],notes:["На заказ из неутверждённой ткани до 5$/м без наценки."]},
+{names:"Шелест (диван + 2 кресла, 20м)",type:"Диван",maker:"Ихлос мебель",price:"23 600 000",fabric:"Дубай",frame:"Фанера, HDF панели, ножки чинар",mechanism:"Откидные спинки (Турция)",fill:"Сидушка: корсажная лента + ППУ-ST28/42 10 см + ППУ-ST28/42 4 см + синтепон. Спинка: холлофайбер",warranty:"1 год",lead:"16 рабочих дней",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],parts:[["Диван (10м)","11 400 000"],["Кресло (5м)","5 900 000"]],notes:["С витрины по отдельности не продавать.","Скидка по отдельности: склад 35% / заказ 40%.","На заказ из неутверждённой ткани до 5$/м без наценки."]},
+{names:"Шелест XXL (32м)",type:"Диван",maker:"Ихлос мебель",price:"37 200 000",fabric:"Дубай",frame:"Брус таврико, ЛДСП. Ножки: чинар или орех",fill:"Корсажная лента, ППУ ST 28 10 см. Спинка: холлофайбер",warranty:"1 год",lead:"10 рабочих дней",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],parts:[["Доп. секции","5 200 000"],["Доп. секции с подлокотником","7 200 000"],["Угловая секция","11 200 000"]],sizes:["Общие габариты 225/330"],notes:["Если клиент хочет что-либо убрать — считается по отдельности.","На заказ из неутверждённой ткани до 5$/м без наценки."],link:"https://t.me/+iUhdKxOvU3Q4MjRi"},
+{names:"Селин угловой (16м)",type:"Диван",maker:"Sof Mebel",price:"31 200 000",fabric:"Фьорд 010, 290, 990, 996",frame:"Брус таврико, фанера, МДФ, ДСП. Ножки: орех / чинар / карагач",fill:"Корсажная лента, ППУ 28. Подушки/спинки/подлокотники: холлофайбер",lead:"10 дней",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],notes:["Остальные расцветки каталога с наценкой 600 000.","На заказ из неутверждённой ткани до 6$/м без наценки."],link:"https://t.me/+EwzuXQv5j6VlZDZi"},
+{names:"Сальва (диван + 2 кресла, 15м)",type:"Диван",maker:"Sof Mebel",price:"29 600 000",fabric:"Time (Союз-М)",frame:"Брус таврико, OSB панель. Ножки: орех",fill:"Корсажная лента, ППУ ST 28/42 10 см + ППУ S 30/30 4 см. Спинка: ППУ 19/32 3 см + ППУ S 30/30 4 см",lead:"15 дней",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],parts:[["Диван","15 200 000"],["Кресло","6 800 000"]],notes:["С витрины по отдельности не продавать.","На заказ из неутверждённой ткани до 6$/м без наценки."],link:"https://t.me/+EwzuXQv5j6VlZDZi"},
+{names:"Сильвия (диван + 2 кресла)",type:"Диван",maker:"Sof Mebel",price:"35 600 000",fabric:"Вентура",frame:"Фанера, ОСБ панель, брус таврико. Ножки: орех",fill:"Корсажная лента. Сидушка: ST 28/42 10 см + S 20/30 4 см. Спинки/подлокотники: ST 19/52 3 см + S 20/15 4 см",lead:"15 дней",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],parts:[["Диван","16 800 000"],["Кресло-качалка","9 600 000"],["Кресло","8 400 000"]],notes:["С витрины по отдельности не продавать.","На заказ из неутверждённой ткани до 6$/м без наценки."],link:"https://t.me/+EwzuXQv5j6VlZDZi"},
+{names:"Джеймс Про",type:"Диван",maker:"Абдуазим",fabric:"Ventura (Союз-М)",frame:"Брус таврико, МДФ, ДСП. Ножки: орех / чинар / карагач",fill:"Сидушки: корсажная лента + ST 32/45 10 см + S 20/15 4 см. Спинка/подлокотники: S 20/15 4 см + S 32/45 7 см",lead:"12 дней",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],variants:[["Угловой (13м+1м)","25 600 000"],["С доп. секцией (17м+1м)","29 600 000"],["XXL","44 800 000"]],sizes:["Размер 270×175 см","Пуфик 77×74 см"],notes:["На заказ из неутверждённой ткани до 6$/м без наценки."],link:"https://t.me/+joPRU-u3Ty02YmQ6"},
+{names:"Марсель (20м)",type:"Диван",maker:"Dam furniture",price:"29 600 000",frame:"Корсажная лента, ОСБ панели, фанера, брус таврико. Ножки: грецкий орех",mechanism:"Турецкий",fill:"Сидушка: ППУ S 30/30 10 см. Спинка: ППУ 22/50 и ППУ 19/34",warranty:"1 год",lead:"10 дней",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],sizes:["335×235 см"],notes:["На заказ из неутверждённой ткани до 9$/м без наценки."],link:"https://t.me/+gr5hii-2w_JmYzdi"},
+{names:"Синдия (20м+5м)",type:"Диван",maker:"Dam furniture",price:"33 600 000",fabric:"Аура (Союз-М)",frame:"Корсажная лента, ОСБ панели, фанера, брус таврико. Ножки: грецкий орех",fill:"Сидушка: ППУ S 30/30 10 см. Спинка: ППУ 22/50 и ППУ 19/34",warranty:"1 год",lead:"10 дней",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],notes:["На заказ из неутверждённой ткани до 9$/м без наценки."],link:"https://t.me/+gr5hii-2w_JmYzdi"},
+{names:"Астон (диван + 2 кресла)",type:"Диван",maker:"Asento mebel",price:"35 200 000",frame:"Фанера, брус «Таврика». Основание: корсажная лента. Ножки и подлокотники: орех",fill:"ППУ Soft 30/30",warranty:"2 года на каркас",lead:"10 рабочих дней",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],sizes:["Диван 290×100 см"],notes:["С витрины по отдельности не продавать.","На заказ из неутверждённой ткани до 7$/м без наценки."]},
+{names:"Астон угловой",type:"Диван",maker:"Asento mebel",price:"35 200 000",frame:"Фанера, брус «Таврика». Основание: корсажная лента. Ножки и подлокотники: орех",fill:"ППУ Soft 30/30",warranty:"2 года на каркас",lead:"10 рабочих дней",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],sizes:["Диван 370×265 см"],notes:["На заказ из неутверждённой ткани до 7$/м без наценки."],link:"https://t.me/+tO0MU6JbEJQ4NTZi"},
+{names:"Люсента (20м)",type:"Диван",maker:"Sof Mebel",price:"22 800 000",frame:"ОСБ панели, фанера, брус таврико. Ножки: крашеная древесина",fill:"Сидушка: ППУ ST 28/42 10 см + S 30/30 4 см. Спинка: ППУ ST 22/50. Подушки: S 20/15",lead:"15 дней",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],notes:["На заказ из неутверждённой ткани до 4$/м без наценки."],link:"https://t.me/+EwzuXQv5j6VlZDZi"},
+{names:"Баффи",type:"Диван",maker:"Common Mebel",price:"5 200 000",fabric:"AVVA",frame:"ДСП панели, HDF панели, сосновый брус",fill:"Сидушка: зависимый пружинный блок, прослойка войлок, ППУ 19/40 6 см. Подушки: синтепон",warranty:"Гарантии нет",lead:"10–15 рабочих дней",discount:["Витрина — 40%","Склад и на заказ — 45%"],notes:["На заказ из неутверждённой ткани до 3$/м без наценки. При выборе ткани дороже разница ×2, затем на метраж и прибавляется к цене со скидкой."],link:"https://t.me/+zeMYm7S1iM01ODUy"},
+{names:"Лино",type:"Диван",maker:"Common Mebel",price:"4 400 000",fabric:"AVVA",frame:"ДСП панели, HDF панели, сосновый брус",fill:"Сидушка: зависимый пружинный блок, прослойка войлок, ППУ 19/40 6 см. Подушки: синтепон",warranty:"Гарантии нет",lead:"10–15 рабочих дней",discount:["Витрина — 40%","Склад и на заказ — 45%"],notes:["На заказ из неутверждённой ткани до 3$/м без наценки. При выборе ткани дороже разница ×2, затем на метраж и прибавляется к цене со скидкой."],link:"https://t.me/+zeMYm7S1iM01ODUy"},
+{names:"Барбара (23м)",type:"Диван",maker:"Зухриддин",price:"31 000 000",frame:"Брус таврико, фанера. Ножки и декор: орех",mechanism:"Турецкие и китайские",fill:"Сидушки: ST 25/30 10 см + S 30/30 4 см. Спинка: ST 22/40 2 см + S 30/30 4 см. Подлокотники: ST 22/40 4 см",lead:"15 дней",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],sizes:["360×270 см","Пуфик 100×67 см"],notes:["На заказ из неутверждённой ткани до 5$/м без наценки. При выборе ткани дороже разница ×2, затем на метраж и прибавляется к цене со скидкой."]},
+{names:"Сиеста (диван + 2 кресла)",type:"Диван",maker:"Asento mebel",price:"35 200 000",frame:"Фанера, брус «Таврика». Основание: корсажная лента. Ножки: орех",fill:"ППУ Soft 30/30",warranty:"1 год на каркас",lead:"10 рабочих дней",discount:["Витрина — 40%","Склад — 45%","На заказ — 50%"],sizes:["Диван 285×100 см"],notes:["С витрины по отдельности не продавать.","На заказ из неутверждённой ткани до 7$/м без наценки."],link:"https://t.me/+tO0MU6JbEJQ4NTZi"}
+];
+
+// ==================== ТВ-ТУМБЫ И СТОЛИКИ ====================
+const tv = [
+{names:"Орсон мини",type:"Стол",maker:"Кабир Эксклюзив",sizes:["130×70 см","Высота 51 см"],top:"ЛМДФ 16 мм, торец фрезерованный",legs:"Каркас МДФ фасад декор панель",colors:"Белый (крашенный), ламинированный",warranty:"1 год",lead:"15 дней",notes:["Цена и скидки уточнять у поставщика."]},
+{names:"Фабио",type:"Стол",maker:"Mondelux",variants:[["135×75 см","—"],["110×60 см","—"]],frame:"Дуб",top:"ЛМДФ 16 мм + шпон дуба",sizes:["Высота 54 см"],warranty:"1 год",notes:["Цены и скидки уточнять у поставщика."],link:"https://t.me/+fsVhQzxkWyw0M2Ey"},
+{names:"ТВ-тумба Атлант мини",type:"ТВ-тумба",maker:"Mondelux",sizes:["Высота 65 см","Ширина 200 см","Глубина 48 см"],materials:"Корпус: ЛДСП белый (Кроноспан — Россия). Фасады и столешница: МДФ с ПВХ-плёнкой (Greenwood — Россия). Ножки: массив дуба. Механизмы: фабричные китайские",warranty:"1 год",lead:"Согласовывать с продукт-менеджментом",notes:["Цены и скидки уточнять у поставщика."],link:"https://t.me/+fsVhQzxkWyw0M2Ey"},
+{names:"Горка под ТВ Сидней",type:"Горка ТВ",maker:"Не указан",colors:"1) Золотой Дуб крафт — белый  2) Кашемир",materials:"Корпус и фасад: ЛДСП ULTRADECOR (Россия). Механизмы: Китай фабричные",sizes:["Пенал: глубина 40 см, ширина 50 см, высота 180 см","ТВ-тумба: высота 55 см, ширина 135 см, глубина 40 см"],notes:["На заказ не брать!","Цены по отдельности (боковая / центральная секция) уточнять."]},
+{names:"Стол Дарвин",type:"Стол",maker:"Равиль",sizes:["Столешница 130×70×77 см","Высота полки 150 см","Ширина полки 25 см"],colors:"Белый мрамор, чёрный мрамор, дуб ватан",top:"ЛМДФ 16 мм, фрезерованный торец с лаком или краской",legs:"Металл, матовая эмаль",warranty:"1 год",notes:["Цена и скидки уточнять."],link:"https://t.me/+-9gUO1pB2i1iNDEy"},
+{names:"Консоль Ланкастер",type:"Консоль",maker:"Не указан",materials:"ЛМДФ (Egger), фасады ЛМДФ, ножки фабричные Китай (металл и дерево), механизмы с доводчиками (Китай)",sizes:["Высота 85 см","Ширина 180 см","Глубина 43 см"],warranty:"6 месяцев",lead:"Согласовывать с продукт-менеджментом",notes:["Цена и скидки уточнять."]},
+{names:"Консоль Калифорния",type:"Консоль",maker:"Не указан",materials:"ЛМДФ 1,9 см (Egger) — Дуб Чарлстон / Дуб Глаудстоун Тобак. Фасады: ПВХ-плёнка (Френти). Ножки: фабричные Китай (металл и дерево). Механизмы с доводчиками (Китай)",sizes:["Высота 83,5 см","Ширина 180 см","Глубина 43 см"],warranty:"6 месяцев",lead:"Согласовывать с продукт-менеджментом",notes:["Цена и скидки уточнять."]},
+{names:"Горка под ТВ Эйнштейн лайт",type:"Горка ТВ",maker:"Равиль",colors:"Дуб Ватан, белый мрамор, чёрный мрамор",materials:"Столешница: ЛМДФ 16 мм, утолщённый торец 32 мм, кромка ПВХ. Каркас: металл, матовая эмаль",sizes:["Боковая секция: В 180 × Ш 60 × Г 45 см","Средняя секция: В 70 × Ш 120 × Г 45 см"],warranty:"1 год",notes:["Цены боковой и средней секции уточнять."],link:"https://t.me/+-9gUO1pB2i1iNDEy"},
+{names:"Консоль Атлант",type:"Консоль",maker:"Mondelux",sizes:["Высота 85 см","Ширина 200 см","Глубина 47 см"],materials:"Корпус: ЛДСП белый (Кроноспан — Россия). Фасады и столешница: МДФ с ПВХ-плёнкой (Greenwood — Россия). Ножки: массив дуба. Механизмы: фабричные китайские",warranty:"1 год",lead:"Согласовывать с партнёром",notes:["Цены и скидки уточнять. Размеры зеркала при необходимости уточняйте."],link:"https://t.me/+fsVhQzxkWyw0M2Ey"},
+{names:"Столики Бенз",type:"Журнальный стол",maker:"Равиль",colors:"Белый мрамор, чёрный мрамор, дуб ватан",top:"ЛМДФ 16 мм, фрезерованный торец с лаком или краской",legs:"Металл, матовая эмаль",warranty:"1 год",variants:[["Бенз+ (большой) Ø80 × В40 см","—"],["Бенз (маленький) Ø60 × В46 см","—"]],notes:["Цены по отдельности и комплектом уточнять."],link:"https://t.me/+-9gUO1pB2i1iNDEy"},
+{names:"Придиванный столик Макси-лайт",type:"Придиванный стол",maker:"Равиль",sizes:["Высота 69 см"],colors:"Белый мрамор, чёрный мрамор, дуб ватан, уд светлый, Аёва оксид",top:"ЛМДФ 16 мм, фрезерованный торец с лаком или краской",legs:"Металл, матовая эмаль",warranty:"1 год",notes:["Цена и скидки уточнять."],link:"https://t.me/+-9gUO1pB2i1iNDEy"},
+{names:"Столики Парус",type:"Журнальный стол",maker:"Zumrad Mebel",colors:"Белый мрамор, чёрный мрамор, дуб ватан, белый",top:"ЛМДФ 16 мм, фрезерованный торец с лаком или краской",legs:"Твёрдые породы дерева (орех, дуб, карагач, ясень и др.)",warranty:"1 год",variants:[["Парус+ (большой) 100×70 см","—"],["Парус (маленький) 80×55 см","—"]],notes:["Цены уточнять."],link:"https://t.me/+38XRZoztjfE0OWVi"},
+{names:"Комплект под ТВ Мельбурн",type:"Горка ТВ",maker:"Не указан",colors:"Корпус Дуб табачный / фасады ПВХ кашемир; Корпус Кашемир / фасады белые",materials:"Корпус: ЛДСП ULTRADECOR (Россия). Фасады: МДФ 18 мм с ПВХ-плёнкой. Механизмы: фабричные китайские",sizes:["ТВ-тумба: В 45 × Ш 147 × Г 42 см","Пенал: В 185 × Ш 50 × Г 42 см","Комод: В 135 × Ш 94 × Г 42 см"],notes:["Цены комплекта и по отдельности уточнять."]},
+{names:"Стол Ньютон-мини",type:"Стол",maker:"Равиль",sizes:["90×60 см","Высота 48 см"],colors:"Белый мрамор, чёрный мрамор, дуб ватан, уд светлый, Аёва оксид",top:"ЛМДФ 16 мм, фрезерованный торец с лаком или краской",legs:"Металл, матовая эмаль",warranty:"1 год",notes:["Цена и скидки уточнять."],link:"https://t.me/+-9gUO1pB2i1iNDEy"},
+{names:"Стеллаж Вена-лайт",type:"Стеллаж",maker:"Равиль",sizes:["Высота 200 см","Ширина 80 см","Глубина 35 см"],colors:"Белый мрамор, чёрный мрамор, дуб ватан",materials:"Столешницы: ЛМДФ 16 мм, фрезерованный торец. Каркас: металл, матовая эмаль",warranty:"1 год",notes:["Цена и скидки уточнять."],link:"https://t.me/+-9gUO1pB2i1iNDEy"},
+{names:"Прихожая Блэквуд",type:"Прихожая",maker:"Равиль",sizes:["Высота 210 см","Ширина 90 см","Глубина 42 см"],colors:"Белый мрамор, чёрный мрамор, дуб ватан, белый",materials:"Столешницы: ЛМДФ 16 мм, фрезерованный торец. Каркас: металл, матовая эмаль",warranty:"1 год",notes:["Цена и скидки уточнять."],link:"https://t.me/+-9gUO1pB2i1iNDEy"},
+{names:"Прихожая Блэквуд-2",type:"Прихожая",maker:"Равиль",sizes:["Высота 210 см","Ширина 120 см","Глубина 42 см"],colors:"Белый мрамор, чёрный мрамор, дуб ватан, белый",materials:"Столешницы: ЛМДФ 16 мм, фрезерованный торец. Каркас: металл, матовая эмаль",warranty:"1 год",notes:["Цена и скидки уточнять."],link:"https://t.me/+-9gUO1pB2i1iNDEy"},
+{names:"Придиванный столик Макси",type:"Придиванный стол",maker:"Равиль",sizes:["60×40 см","Высота 69 см"],colors:"Белый мрамор, чёрный мрамор, дуб ватан, уд светлый, Аёва оксид",top:"ЛМДФ 16 мм, фрезерованный торец с лаком или краской",legs:"Металл, матовая эмаль",warranty:"1 год",notes:["Цена и скидки уточнять."],link:"https://t.me/+-9gUO1pB2i1iNDEy"},
+{names:"Стол Дарвин-2",type:"Стол",maker:"Равиль",sizes:["Столешница 130×65 см","Высота 77 см"],colors:"Белый мрамор, чёрный мрамор, дуб ватан",top:"ЛМДФ 16 мм, фрезерованный торец с лаком или краской",legs:"Металл, матовая эмаль",warranty:"1 год",notes:["Цена и скидки уточнять."],link:"https://t.me/+-9gUO1pB2i1iNDEy"},
+{names:"Стол Пир+",type:"Стол",maker:"Равиль",sizes:["Высота 48 см"],colors:"Белый мрамор, чёрный мрамор, дуб ватан",top:"ЛМДФ 16 мм, фрезерованный торец с лаком или краской",legs:"Металл, матовая эмаль",warranty:"1 год",notes:["Цена и скидки уточнять."],link:"https://t.me/+-9gUO1pB2i1iNDEy"},
+{names:"Стол Ньютон-4",type:"Стол",maker:"Равиль",sizes:["110×60 см","Высота 48 см"],colors:"Белый мрамор, чёрный мрамор, дуб ватан",top:"ЛМДФ 16 мм, фрезерованный торец с лаком или краской",legs:"Металл, матовая эмаль",warranty:"1 год",notes:["Цена и скидки уточнять."],link:"https://t.me/+-9gUO1pB2i1iNDEy"},
+{names:"Стол Ньютон-лайт",type:"Стол",maker:"Равиль",sizes:["110×60 см","Высота 48 см"],colors:"Белый мрамор, чёрный мрамор, дуб ватан",top:"ЛМДФ 16 мм, фрезерованный торец с лаком или краской",legs:"Металл, матовая эмаль",warranty:"1 год",notes:["Цена и скидки уточнять."],link:"https://t.me/+-9gUO1pB2i1iNDEy"},
+{names:"Стол Ньютон-3",type:"Стол",maker:"Равиль",sizes:["110×60 см","Высота 48 см"],colors:"Белый мрамор, чёрный мрамор, дуб ватан",top:"ЛМДФ 16 мм, фрезерованный торец с лаком или краской",legs:"Металл, матовая эмаль",warranty:"1 год",notes:["Цена и скидки уточнять."],link:"https://t.me/+-9gUO1pB2i1iNDEy"},
+{names:"Журнальный столик Венто",type:"Журнальный стол",maker:"Kabir Exclusive (Китай)",sizes:["Длина 131 см","Ширина 71 см","Высота 46 см"],materials:"Каркас: крашеный МДФ. Столешница: искусственное стекло 8 мм. Внутренние полки: натуральное дерево (хвойные). Ножки: металл. Механизм: Tandem (скрытые направляющие)",notes:["Цена и скидки уточнять."]}
+];
+
+// ==================== УТИЛИТЫ И КАРТОЧКИ ====================
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function block(title,body,full=false){return body?`<section class="info-block${full?' full':''}"><div class="info-title">${esc(title)}</div><div class="detail">${body}</div></section>`:'';}
+function getTypeClass(type){if(type==='Стул')return'chair';if(type==='Стол')return'table';if(type==='Кресло')return'armchair';return'';}
+function photo(category,productName){const folders={beds:'Кровати',mattresses:'Матрасы',dining:'Обеденные группы',bedroom:'Спальные гарнитуры',sofas:'Диваны',tv:'ТВ-тумбы'};const folder=folders[category]||category;const fileName=String(productName||'').trim().replace(/[\\/:*?"<>|]/g,'-');const src=`Фото/${encodeURIComponent(folder)}/${encodeURIComponent(fileName)}.jpg`;return `<div class="photo"><img src="${src}" alt="${esc(productName)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span style="display:none">Фото пока не добавлено · ${esc(productName)}</span></div>`;}
+function cleanNotes(notes){return (notes||[]).map(x=>String(x).replace(/На заказ из неутверждённой ткани до\s*[^.]+\./gi,'').replace(/При выборе ткани дороже[^.]+\./gi,'').replace(/Если ткань дороже[^.]+\./gi,'').trim()).filter(x=>x&&!/(цена|цены|скидк|стоимост|сумм|\$\s?\d|\d+\s?сум)/i.test(x));}
+function list(values){return (values||[]).map(x=>`<p>${esc(x)}</p>`).join('');}
+function sizeOnly(rows){return [...new Set((rows||[]).map(r=>r&&r[0]).filter(v=>v&&!/цена|стоимост/i.test(String(v))))];}
+function commonTitle(p,category){return `<div class="producttitle"><div><h3>${esc(p.names)}</h3><div class="manufacturer">Производитель: ${esc(p.maker||'Не указан')}</div></div><span class="type ${getTypeClass(p.type)}">${esc(p.type||category)}</span></div>`;}
+function card(p,category){let specs='';const standardSizes=[...new Set(sizeOnly(p.standard))];const customSizes=[...new Set(sizeOnly(p.custom))];if(standardSizes.length)specs+=block('Стандартные размеры',list(standardSizes));if(customSizes.length)specs+=block('Нестандартные размеры',list(customSizes));if(p.fabric)specs+=block('Ткань',`<p>${esc(p.fabric)}</p>`);if(p.frame)specs+=block('Каркас',`<p>${esc(p.frame)}</p>`);if(p.composition?.length)specs+=block('Состав',list(p.composition));if(p.cover)specs+=block('Чехол',`<p>${esc(p.cover)}</p>`);if(p.load)specs+=block('Допустимая нагрузка',`<p>${esc(p.load)}</p>`);if(p.delivery&&!/сум|\$|руб/i.test(p.delivery))specs+=block('Доставка',`<p>${esc(p.delivery)}</p>`);if(p.platform)specs+=block('Основание / платформа',`<p>${esc(p.platform)}</p>`);if(p.mechanism)specs+=block('Механизм',`<p>${esc(p.mechanism)}</p>`);if(p.warranty)specs+=block('Гарантия',`<p>${esc(p.warranty)}</p>`);if(p.lead)specs+=block('Срок изготовления',`<p>${esc(p.lead)}</p>`);if(p.other?.length)specs+=block('Дополнительно',list(p.other),true);return `<article class="product" data-search="${esc(searchText(p))}">${photo(category,p.names)}<div class="productbody">${commonTitle(p,category)}<div class="specs">${specs||block('Информация','Дополнительные характеристики пока не указаны.',true)}</div></div></article>`;}
+function diningCard(p){let specs='';if(p.fabric)specs+=block('Ткань',`<p>${esc(p.fabric)}</p>`);if(p.frame)specs+=block('Каркас',`<p>${esc(p.frame)}</p>`);if(p.seat)specs+=block('Сиденье / спинка',`<p>${esc(p.seat)}${p.back?' / '+esc(p.back):''}</p>`);if(p.legs)specs+=block('Ножки',`<p>${esc(p.legs)}</p>`);if(p.top)specs+=block('Столешница',`<p>${esc(p.top)}</p>`);if(p.fill)specs+=block('Наполнение',`<p>${esc(p.fill)}</p>`);const dims=[...(p.sizes||[]),...sizeOnly(p.variants)];if(dims.length)specs+=block('Размеры и варианты',list([...new Set(dims)]));if(p.height)specs+=block('Высота',`<p>${esc(p.height)}</p>`);if(p.mechanism)specs+=block('Механизм',`<p>${esc(p.mechanism)}</p>`);if(p.load)specs+=block('Допустимая нагрузка',`<p>${esc(p.load)}</p>`);if(p.warranty)specs+=block('Гарантия',`<p>${esc(p.warranty)}</p>`);if(p.lead)specs+=block('Срок изготовления',`<p>${esc(p.lead)}</p>`);return `<article class="product" data-search="${esc(searchText(p))}" data-type="${esc(p.type)}" data-maker="${esc(p.maker)}">${photo('dining',p.names)}<div class="productbody">${commonTitle(p,'Обеденная мебель')}<div class="specs">${specs||block('Информация','Дополнительные характеристики пока не указаны.',true)}</div></div></article>`;}
+function bedroomCard(p){let specs='';if(p.sizes?.length)specs+=block('Размеры',list(p.sizes));if(p.materials)specs+=block('Материалы и комплектующие',`<p>${esc(p.materials)}</p>`,true);if(p.warranty)specs+=block('Гарантия',`<p>${esc(p.warranty)}</p>`);return `<article class="product" data-search="${esc(searchText(p))}">${photo('bedroom',p.names)}<div class="productbody">${commonTitle(p,'Гарнитур')}<div class="specs">${specs||block('Информация','Дополнительные характеристики пока не указаны.',true)}</div></div></article>`;}
+function sofaCard(p){let specs='';if(p.fabric)specs+=block('Ткань',`<p>${esc(p.fabric)}</p>`);if(p.frame)specs+=block('Каркас',`<p>${esc(p.frame)}</p>`);if(p.mechanism)specs+=block('Механизмы',`<p>${esc(p.mechanism)}</p>`,true);if(p.fill)specs+=block('Наполнение',`<p>${esc(p.fill)}</p>`,true);if(p.feature)specs+=block('Особенности',`<p>${esc(p.feature)}</p>`,true);const variants=sizeOnly(p.variants).concat(sizeOnly(p.parts));if(p.sizes?.length||variants.length)specs+=block('Размеры и варианты',list([...new Set([...(p.sizes||[]),...variants])]),true);if(p.warranty)specs+=block('Гарантия',`<p>${esc(p.warranty)}</p>`);if(p.lead)specs+=block('Срок изготовления',`<p>${esc(p.lead)}</p>`);return `<article class="product" data-search="${esc(searchText(p))}">${photo('sofas',p.names)}<div class="productbody">${commonTitle(p,'Диван')}<div class="specs">${specs||block('Информация','Дополнительные характеристики пока не указаны.',true)}</div></div></article>`;}
+function tvCard(p){let specs='';if(p.colors)specs+=block('Расцветки',`<p>${esc(p.colors)}</p>`);if(p.materials)specs+=block('Материалы',`<p>${esc(p.materials)}</p>`,true);if(p.top)specs+=block('Столешница',`<p>${esc(p.top)}</p>`);if(p.legs)specs+=block('Ножки / каркас',`<p>${esc(p.legs)}</p>`);if(p.frame)specs+=block('Каркас',`<p>${esc(p.frame)}</p>`);const dims=[...(p.sizes||[]),...sizeOnly(p.variants)];if(dims.length)specs+=block('Размеры',list([...new Set(dims)]));if(p.warranty)specs+=block('Гарантия',`<p>${esc(p.warranty)}</p>`);if(p.lead)specs+=block('Срок изготовления',`<p>${esc(p.lead)}</p>`);return `<article class="product" data-search="${esc(searchText(p))}">${photo('tv',p.names)}<div class="productbody">${commonTitle(p,'Мебель')}<div class="specs">${specs||block('Информация','Дополнительные характеристики пока не указаны.',true)}</div></div></article>`;}
+function searchText(p){return [p.names,p.maker,p.supplier,p.fabric,p.type,p.cover,p.frame,p.mechanism,p.platform,p.warranty,p.lead,p.load,p.materials,p.fill,p.feature,p.colors,p.top,p.composition?.join(' '),cleanNotes(p.notes).join(' '),p.sizes?.join(' '),p.legs,p.seat].filter(Boolean).join(' ').toLowerCase();}
+
+// ==================== РЕНДЕР И НАВИГАЦИЯ ====================
+const cardsEl = document.getElementById('cards');
+const mCardsEl = document.getElementById('mCards');
+const dCardsEl = document.getElementById('dCards');
+const bCardsEl = document.getElementById('bCards');
+const sCardsEl = document.getElementById('sCards');
+const tCardsEl = document.getElementById('tCards');
+const search = document.getElementById('globalSearch');
+const typeFilter = document.getElementById('typeFilter');
+const makerFilter = document.getElementById('makerFilter');
+
+function matches(p,q){return !q||searchText(p).includes(q);}
+
+function render() {
+  const q = search.value.trim().toLowerCase();
+
+  // Общий каталог: товары из всех категорий
+  const allProducts = [
+    ...products.map(p => ({p, html: () => card(p, 'beds')})),
+    ...mattresses.map(p => ({p, html: () => card(p, 'mattresses')})),
+    ...dining.map(p => ({p, html: () => diningCard(p)})),
+    ...bedroom.map(p => ({p, html: () => bedroomCard(p)})),
+    ...sofas.map(p => ({p, html: () => sofaCard(p)})),
+    ...tv.map(p => ({p, html: () => tvCard(p)}))
+  ].filter(item => matches(item.p, q));
+  document.getElementById('allCards').innerHTML = allProducts.length
+    ? allProducts.map(item => item.html()).join('')
+    : '<div class="empty">По вашему запросу товары не найдены.</div>';
+  document.getElementById('allCount').textContent = `${allProducts.length} карточек`;
+
+  // Кровати
+  const bedList = products.filter(p => matches(p, q));
+  cardsEl.innerHTML = bedList.length ? bedList.map(p => card(p, 'beds')).join('') : '<div class="empty">По кроватям ничего не найдено.</div>';
+  document.getElementById('bedsCount').textContent = `${bedList.length} карточек`;
+
+  // Матрасы
+  const mattressList = mattresses.filter(p => matches(p, q));
+  mCardsEl.innerHTML = mattressList.length ? mattressList.map(p => card(p, 'mattresses')).join('') : '<div class="empty">По матрасам и аксессуарам ничего не найдено.</div>';
+  document.getElementById('mattressesCount').textContent = `${mattressList.length} карточек`;
+
+  // Обеденные
+  const typeVal = typeFilter.value;
+  const makerVal = makerFilter.value;
+  let diningList = dining.filter(p => matches(p, q));
+  if (typeVal) diningList = diningList.filter(p => p.type === typeVal);
+  if (makerVal) diningList = diningList.filter(p => p.maker === makerVal);
+  dCardsEl.innerHTML = diningList.length ? diningList.map(diningCard).join('') : '<div class="empty">По обеденным комплектам ничего не найдено.</div>';
+  document.getElementById('diningCount').textContent = `${diningList.length} карточек`;
+
+  // Спальные гарнитуры
+  const bedroomList = bedroom.filter(p => matches(p, q));
+  bCardsEl.innerHTML = bedroomList.length ? bedroomList.map(bedroomCard).join('') : '<div class="empty">По спальным гарнитурам ничего не найдено.</div>';
+  document.getElementById('bedroomCount').textContent = `${bedroomList.length} карточек`;
+
+  // Диваны
+  const sofasList = sofas.filter(p => matches(p, q));
+  sCardsEl.innerHTML = sofasList.length ? sofasList.map(sofaCard).join('') : '<div class="empty">По диванам ничего не найдено.</div>';
+  document.getElementById('sofasCount').textContent = `${sofasList.length} карточек`;
+
+  // ТВ-тумбы и столики
+  const tvList = tv.filter(p => matches(p, q));
+  tCardsEl.innerHTML = tvList.length ? tvList.map(tvCard).join('') : '<div class="empty">По ТВ-тумбам и столикам ничего не найдено.</div>';
+  document.getElementById('tvCount').textContent = `${tvList.length} карточек`;
+}
+
+// Заполнение фильтра производителей
+const makers = [...new Set(dining.map(p => p.maker))].sort();
+makers.forEach(m => {
+  const opt = document.createElement('option');
+  opt.value = m;
+  opt.textContent = m;
+  makerFilter.appendChild(opt);
+});
+
+// Навигация по разделам
+document.querySelectorAll('.navitem').forEach(item => {
+  item.addEventListener('click', e => {
+    e.preventDefault();
+    const section = item.dataset.section;
+    activeSection = section;
+    search.value = '';
+    render();
+    document.querySelectorAll('.navitem').forEach(n => n.classList.remove('active'));
+    item.classList.add('active');
+    document.querySelectorAll('.content').forEach(s => s.style.display = 'none');
+    const target = document.getElementById(section);
+    if (target) target.style.display = 'block';
+  });
+});
+
+let activeSection='all';
+search.addEventListener('input',()=>{
+  render();
+  const q=search.value.trim();
+  if(q){
+    activeSection='all';
+    document.querySelectorAll('.content').forEach(section=>section.style.display=section.id==='all'?'block':'none');
+    document.querySelectorAll('.navitem').forEach(n=>n.classList.toggle('active',n.dataset.section==='all'));
+  }else{
+    document.querySelectorAll('.content').forEach(section=>section.style.display=section.id===activeSection?'block':'none');
+  }
+});
+typeFilter.addEventListener('change', render);
+makerFilter.addEventListener('change', render);
+
+// Переключение светлой и тёмной темы
+const themeToggle=document.getElementById('themeToggle');
+const savedTheme=localStorage.getItem('woodline-theme')||'light';
+document.body.dataset.theme=savedTheme;
+function updateThemeButton(){themeToggle.textContent=document.body.dataset.theme==='dark'?'☀ Светлая тема':'☾ Тёмная тема';}
+updateThemeButton();
+themeToggle.addEventListener('click',()=>{const next=document.body.dataset.theme==='dark'?'light':'dark';document.body.dataset.theme=next;localStorage.setItem('woodline-theme',next);updateThemeButton();});
+
+// Первый рендер
+render();
+</script>
+</body>
+</html>
