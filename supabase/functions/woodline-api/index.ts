@@ -258,7 +258,7 @@ Deno.serve(async (req) => {
       const row: any = {
         category_id: body.category_id, category: cat.name, name: String(body.name || "").trim(),
         model: String(body.name || "").trim(), specifications: body.specifications ?? {},
-        data: body.data ?? {}, is_active: true,
+        data: body.data ?? {}, image_url: body.image_url ?? null, is_active: true,
         ...(!body.id ? { created_at: new Date().toISOString() } : { updated_at: new Date().toISOString() })
       };
       if (!row.name) throw new Error("Название товара обязательно.");
@@ -319,6 +319,7 @@ Deno.serve(async (req) => {
     }
 
     if (action === "list_results") {
+      requireAdmin();
       const { data, error } = await db.from("test_attempts")
         .select("id,user_id,score,total_questions,correct_count,status,started_at,completed_at,categories(name)")
         .order("started_at", { ascending: false }).limit(500);
@@ -330,13 +331,57 @@ Deno.serve(async (req) => {
       return json({ results: (data || []).map(r => ({ ...r, employee: names.get(r.user_id) || r.user_id, category: r.categories?.name })) });
     }
 
+    if (action === "attempt_answers") {
+      requireAdmin();
+      const attemptId = String(body.attempt_id || "");
+      if (!attemptId) throw new Error("Не указана попытка тестирования.");
+      const { data: attempt, error: attemptErr } = await db.from("test_attempts")
+        .select("id,user_id,score,total_questions,correct_count,status,started_at,completed_at,categories(name)")
+        .eq("id", attemptId).maybeSingle();
+      if (attemptErr) throw attemptErr;
+      if (!attempt) throw new Error("Результат тестирования не найден.");
+      const { data: assigned, error: assignedErr } = await db.from("attempt_questions")
+        .select("question_id,created_at").eq("attempt_id", attemptId).order("created_at", { ascending: true });
+      if (assignedErr) throw assignedErr;
+      const questionIds = (assigned || []).map(x => x.question_id);
+      if (!questionIds.length) return json({ attempt, answers: [], legacy: true });
+      const [{ data: questionsRows, error: questionsErr }, { data: savedRows, error: savedErr },
+        { data: optionRows, error: optionErr }, { data: correctRows, error: correctErr }] = await Promise.all([
+        db.from("questions").select("id,question_text,explanation,product_id,products(name,model)").in("id", questionIds),
+        db.from("test_answers").select("question_id,selected_option_id,is_correct").eq("attempt_id", attemptId),
+        db.from("answer_options").select("id,question_id,answer_text,position").in("question_id", questionIds).order("position", { ascending: true }),
+        db.from("correct_answers").select("question_id,option_id").in("question_id", questionIds)
+      ]);
+      if (questionsErr) throw questionsErr;
+      if (savedErr) throw savedErr;
+      if (optionErr) throw optionErr;
+      if (correctErr) throw correctErr;
+      const qMap = new Map<string, any>((questionsRows as any[] || []).map(q => [q.id, q]));
+      const aMap = new Map<string, any>((savedRows as any[] || []).map(a => [a.question_id, a]));
+      const correctMap = new Map<string, string>((correctRows as any[] || []).map(a => [a.question_id, a.option_id]));
+      const answers = questionIds.map((questionId, index) => {
+        const q = qMap.get(questionId);
+        const saved = aMap.get(questionId);
+        const correctId = correctMap.get(questionId);
+        const options = (optionRows || []).filter(o => o.question_id === questionId).map(o => ({
+          id: o.id, answer_text: o.answer_text, selected: o.id === saved?.selected_option_id,
+          correct: o.id === correctId
+        }));
+        return { number: index + 1, question_id: questionId, question_text: q?.question_text || "Вопрос недоступен (возможно, он был удалён).",
+          explanation: q?.explanation || "", product: q?.products?.name || q?.products?.model || "",
+          selected_option_id: saved?.selected_option_id || null, is_correct: saved ? !!saved.is_correct : null,
+          options, has_saved_answer: !!saved };
+      });
+      return json({ attempt, answers, legacy: !(savedRows || []).length });
+    }
+
     if (action === "list_employees") {
       const { data: users, error: uErr } = await db.auth.admin.listUsers({ page: 1, perPage: 1000 });
       if (uErr) throw uErr;
       const ids = (users.users || []).map(u => u.id);
       const { data: profiles, error: pErr } = await db.from("profiles").select("*").in("id", ids.length ? ids : ["00000000-0000-0000-0000-000000000000"]);
       if (pErr) throw pErr;
-      const byId = new Map((profiles || []).map(p => [p.id, p]));
+      const byId = new Map<string, any>((profiles as any[] || []).map(p => [p.id, p]));
       return json({ employees: (users.users || []).map(u => ({ id: u.id, email: u.email, ...(byId.get(u.id) || {}) })) });
     }
 
