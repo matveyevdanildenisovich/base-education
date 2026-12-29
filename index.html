@@ -27,7 +27,7 @@ h1{font-size:30px;letter-spacing:-.8px;margin:0 0 5px;font-weight:800}.sub{color
         <div class="brandsub">База знаний · Каталог продукции</div>
       </div>
     </div>
-    <div class="header-actions"><a class="toplink" href="#" onclick="return false">Внутренний каталог</a><button class="theme-toggle" id="themeToggle" type="button" aria-label="Переключить тему">☾ Тёмная тема</button></div>
+    <div class="header-actions"><a class="toplink" href="#" onclick="return false">Внутренний каталог</a><a class="toplink" href="test.html">Тестирование</a><a class="toplink" href="results.html">Мои результаты</a><a class="toplink" id="adminNav" href="admin.html" hidden>Админ-панель</a><button class="theme-toggle" id="themeToggle" type="button" aria-label="Переключить тему">☾ Тёмная тема</button></div>
   </header>
 
   <h1>База знаний</h1>
@@ -43,6 +43,7 @@ h1{font-size:30px;letter-spacing:-.8px;margin:0 0 5px;font-weight:800}.sub{color
       <a class="navitem" href="#bedroom" data-section="bedroom"><span class="navicon">🪑</span>Спальные гарнитуры</a>
       <a class="navitem" href="#sofas" data-section="sofas"><span class="navicon">🛋</span>Диваны</a>
       <a class="navitem" href="#tv" data-section="tv"><span class="navicon">▭</span>ТВ-тумбы и столики</a>
+      <a class="navitem" href="#managed" data-section="managed"><span class="navicon">✚</span>Новые товары</a>
     </aside>
 
     <div class="maincontent">
@@ -171,6 +172,14 @@ h1{font-size:30px;letter-spacing:-.8px;margin:0 0 5px;font-weight:800}.sub{color
           <span>WOODLINE · Внутренняя база знаний</span>
           <span>Раздел: ТВ-тумбы и столики</span>
         </footer>
+      </section>
+
+      <!-- ТОВАРЫ, ДОБАВЛЕННЫЕ ЧЕРЕЗ АДМИН-ПАНЕЛЬ -->
+      <section class="content" id="managed" style="display:none;">
+        <div class="sectionhead"><div><h2>Товары из админ-панели</h2><p>Карточки, добавленные и отредактированные администраторами</p></div><span class="pill" id="managedCount">—</span></div>
+        <div class="controls"><select class="filter" id="managedCategory"><option value="">Все категории</option></select></div>
+        <div class="cards" id="managedCards"></div>
+        <footer><span>WOODLINE · Внутренняя база знаний</span><span>Управляемый каталог</span></footer>
       </section>
 
       <!-- ЗАГЛУШКА -->
@@ -756,18 +765,20 @@ const tv = [
 // ==================== УТИЛИТЫ И КАРТОЧКИ ====================
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function block(title,body,full=false){return body?`<section class="info-block${full?' full':''}"><div class="info-title">${esc(title)}</div><div class="detail">${body}</div></section>`:'';}
+function adminExtraBlocks(p){let out='';if(p&&p._adminDescription)out+=block('Описание',`<p>${esc(p._adminDescription).replace(/\n/g,'<br>')}</p>`,true);if(p&&p._adminExtra&&typeof p._adminExtra==='object'){for(const [k,v] of Object.entries(p._adminExtra)){if(v===null||v===undefined||v==='')continue;out+=block(k,formatAdminValue(v),true);}}return out;}
+function formatAdminValue(v){if(Array.isArray(v))return v.map(x=>`<p>${formatAdminValue(x)}</p>`).join('');if(v&&typeof v==='object')return '<ul>'+Object.entries(v).filter(([,x])=>x!==null&&x!==undefined&&x!=='').map(([k,x])=>`<li><b>${esc(k)}:</b> ${formatAdminValue(x).replace(/^<p>|<\/p>$/g,'')}</li>`).join('')+'</ul>';return `<p>${esc(v).replace(/\n/g,'<br>')}</p>`;}
 function getTypeClass(type){if(type==='Стул')return'chair';if(type==='Стол')return'table';if(type==='Кресло')return'armchair';return'';}
-function photo(category,productName){const folders={beds:'Кровати',mattresses:'Матрасы',dining:'Обеденные группы',bedroom:'Спальные гарнитуры',sofas:'Диваны',tv:'ТВ-тумбы'};const folder=folders[category]||category;const fileName=String(productName||'').trim().replace(/[\\/:*?"<>|]/g,'-');const src=`Фото/${encodeURIComponent(folder)}/${encodeURIComponent(fileName)}.jpg`;return `<div class="photo"><img src="${src}" alt="${esc(productName)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span style="display:none">Фото пока не добавлено · ${esc(productName)}</span></div>`;}
+function photo(category,productName,imageUrl){if(imageUrl)return `<div class="photo"><img src="${esc(imageUrl)}" alt="${esc(productName)}" loading="lazy" style="object-fit:contain" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span style="display:none">Фото пока не добавлено · ${esc(productName)}</span></div>`;const folders={beds:'Кровати',mattresses:'Матрасы',dining:'Обеденные группы',bedroom:'Спальные гарнитуры',sofas:'Диваны',tv:'ТВ-тумбы'};const folder=folders[category]||category;const fileName=String(productName||'').trim().replace(/[\\/:*?"<>|]/g,'-');const src=`Фото/${encodeURIComponent(folder)}/${encodeURIComponent(fileName)}.jpg`;return `<div class="photo"><img src="${src}" alt="${esc(productName)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span style="display:none">Фото пока не добавлено · ${esc(productName)}</span></div>`;}
 function cleanNotes(notes){return (notes||[]).map(x=>String(x).replace(/На заказ из неутверждённой ткани до\s*[^.]+\./gi,'').replace(/При выборе ткани дороже[^.]+\./gi,'').replace(/Если ткань дороже[^.]+\./gi,'').trim()).filter(x=>x&&!/(цена|цены|скидк|стоимост|сумм|\$\s?\d|\d+\s?сум)/i.test(x));}
 function list(values){return (values||[]).map(x=>`<p>${esc(x)}</p>`).join('');}
 function sizeOnly(rows){return [...new Set((rows||[]).map(r=>r&&r[0]).filter(v=>v&&!/цена|стоимост/i.test(String(v))))];}
 function commonTitle(p,category){return `<div class="producttitle"><div><h3>${esc(p.names)}</h3><div class="manufacturer">Производитель: ${esc(p.maker||'Не указан')}</div></div><span class="type ${getTypeClass(p.type)}">${esc(p.type||category)}</span></div>`;}
-function card(p,category){let specs='';const standardSizes=[...new Set(sizeOnly(p.standard))];const customSizes=[...new Set(sizeOnly(p.custom))];if(standardSizes.length)specs+=block('Стандартные размеры',list(standardSizes));if(customSizes.length)specs+=block('Нестандартные размеры',list(customSizes));if(p.fabric)specs+=block('Ткань',`<p>${esc(p.fabric)}</p>`);if(p.frame)specs+=block('Каркас',`<p>${esc(p.frame)}</p>`);if(p.composition?.length)specs+=block('Состав',list(p.composition));if(p.cover)specs+=block('Чехол',`<p>${esc(p.cover)}</p>`);if(p.load)specs+=block('Допустимая нагрузка',`<p>${esc(p.load)}</p>`);if(p.delivery&&!/сум|\$|руб/i.test(p.delivery))specs+=block('Доставка',`<p>${esc(p.delivery)}</p>`);if(p.platform)specs+=block('Основание / платформа',`<p>${esc(p.platform)}</p>`);if(p.mechanism)specs+=block('Механизм',`<p>${esc(p.mechanism)}</p>`);if(p.warranty)specs+=block('Гарантия',`<p>${esc(p.warranty)}</p>`);if(p.lead)specs+=block('Срок изготовления',`<p>${esc(p.lead)}</p>`);if(p.other?.length)specs+=block('Дополнительно',list(p.other),true);return `<article class="product" data-search="${esc(searchText(p))}">${photo(category,p.names)}<div class="productbody">${commonTitle(p,category)}<div class="specs">${specs||block('Информация','Дополнительные характеристики пока не указаны.',true)}</div></div></article>`;}
-function diningCard(p){let specs='';if(p.fabric)specs+=block('Ткань',`<p>${esc(p.fabric)}</p>`);if(p.frame)specs+=block('Каркас',`<p>${esc(p.frame)}</p>`);if(p.seat)specs+=block('Сиденье / спинка',`<p>${esc(p.seat)}${p.back?' / '+esc(p.back):''}</p>`);if(p.legs)specs+=block('Ножки',`<p>${esc(p.legs)}</p>`);if(p.top)specs+=block('Столешница',`<p>${esc(p.top)}</p>`);if(p.fill)specs+=block('Наполнение',`<p>${esc(p.fill)}</p>`);const dims=[...(p.sizes||[]),...sizeOnly(p.variants)];if(dims.length)specs+=block('Размеры и варианты',list([...new Set(dims)]));if(p.height)specs+=block('Высота',`<p>${esc(p.height)}</p>`);if(p.mechanism)specs+=block('Механизм',`<p>${esc(p.mechanism)}</p>`);if(p.load)specs+=block('Допустимая нагрузка',`<p>${esc(p.load)}</p>`);if(p.warranty)specs+=block('Гарантия',`<p>${esc(p.warranty)}</p>`);if(p.lead)specs+=block('Срок изготовления',`<p>${esc(p.lead)}</p>`);return `<article class="product" data-search="${esc(searchText(p))}" data-type="${esc(p.type)}" data-maker="${esc(p.maker)}">${photo('dining',p.names)}<div class="productbody">${commonTitle(p,'Обеденная мебель')}<div class="specs">${specs||block('Информация','Дополнительные характеристики пока не указаны.',true)}</div></div></article>`;}
-function bedroomCard(p){let specs='';if(p.sizes?.length)specs+=block('Размеры',list(p.sizes));if(p.materials)specs+=block('Материалы и комплектующие',`<p>${esc(p.materials)}</p>`,true);if(p.warranty)specs+=block('Гарантия',`<p>${esc(p.warranty)}</p>`);return `<article class="product" data-search="${esc(searchText(p))}">${photo('bedroom',p.names)}<div class="productbody">${commonTitle(p,'Гарнитур')}<div class="specs">${specs||block('Информация','Дополнительные характеристики пока не указаны.',true)}</div></div></article>`;}
-function sofaCard(p){let specs='';if(p.fabric)specs+=block('Ткань',`<p>${esc(p.fabric)}</p>`);if(p.frame)specs+=block('Каркас',`<p>${esc(p.frame)}</p>`);if(p.mechanism)specs+=block('Механизмы',`<p>${esc(p.mechanism)}</p>`,true);if(p.fill)specs+=block('Наполнение',`<p>${esc(p.fill)}</p>`,true);if(p.feature)specs+=block('Особенности',`<p>${esc(p.feature)}</p>`,true);const variants=sizeOnly(p.variants).concat(sizeOnly(p.parts));if(p.sizes?.length||variants.length)specs+=block('Размеры и варианты',list([...new Set([...(p.sizes||[]),...variants])]),true);if(p.warranty)specs+=block('Гарантия',`<p>${esc(p.warranty)}</p>`);if(p.lead)specs+=block('Срок изготовления',`<p>${esc(p.lead)}</p>`);return `<article class="product" data-search="${esc(searchText(p))}">${photo('sofas',p.names)}<div class="productbody">${commonTitle(p,'Диван')}<div class="specs">${specs||block('Информация','Дополнительные характеристики пока не указаны.',true)}</div></div></article>`;}
-function tvCard(p){let specs='';if(p.colors)specs+=block('Расцветки',`<p>${esc(p.colors)}</p>`);if(p.materials)specs+=block('Материалы',`<p>${esc(p.materials)}</p>`,true);if(p.top)specs+=block('Столешница',`<p>${esc(p.top)}</p>`);if(p.legs)specs+=block('Ножки / каркас',`<p>${esc(p.legs)}</p>`);if(p.frame)specs+=block('Каркас',`<p>${esc(p.frame)}</p>`);const dims=[...(p.sizes||[]),...sizeOnly(p.variants)];if(dims.length)specs+=block('Размеры',list([...new Set(dims)]));if(p.warranty)specs+=block('Гарантия',`<p>${esc(p.warranty)}</p>`);if(p.lead)specs+=block('Срок изготовления',`<p>${esc(p.lead)}</p>`);return `<article class="product" data-search="${esc(searchText(p))}">${photo('tv',p.names)}<div class="productbody">${commonTitle(p,'Мебель')}<div class="specs">${specs||block('Информация','Дополнительные характеристики пока не указаны.',true)}</div></div></article>`;}
-function searchText(p){return [p.names,p.maker,p.supplier,p.fabric,p.type,p.cover,p.frame,p.mechanism,p.platform,p.warranty,p.lead,p.load,p.materials,p.fill,p.feature,p.colors,p.top,p.composition?.join(' '),cleanNotes(p.notes).join(' '),p.sizes?.join(' '),p.legs,p.seat].filter(Boolean).join(' ').toLowerCase();}
+function card(p,category){let specs='';const standardSizes=[...new Set(sizeOnly(p.standard))];const customSizes=[...new Set(sizeOnly(p.custom))];if(standardSizes.length)specs+=block('Стандартные размеры',list(standardSizes));if(customSizes.length)specs+=block('Нестандартные размеры',list(customSizes));if(p.fabric)specs+=block('Ткань',`<p>${esc(p.fabric)}</p>`);if(p.frame)specs+=block('Каркас',`<p>${esc(p.frame)}</p>`);if(p.composition?.length)specs+=block('Состав',list(p.composition));if(p.cover)specs+=block('Чехол',`<p>${esc(p.cover)}</p>`);if(p.load)specs+=block('Допустимая нагрузка',`<p>${esc(p.load)}</p>`);if(p.delivery&&!/сум|\$|руб/i.test(p.delivery))specs+=block('Доставка',`<p>${esc(p.delivery)}</p>`);if(p.platform)specs+=block('Основание / платформа',`<p>${esc(p.platform)}</p>`);if(p.mechanism)specs+=block('Механизм',`<p>${esc(p.mechanism)}</p>`);if(p.warranty)specs+=block('Гарантия',`<p>${esc(p.warranty)}</p>`);if(p.lead)specs+=block('Срок изготовления',`<p>${esc(p.lead)}</p>`);if(p.other?.length)specs+=block('Дополнительно',list(p.other),true);specs+=adminExtraBlocks(p);return `<article class="product" data-search="${esc(searchText(p))}">${photo(category,p.names,p.image_url)}<div class="productbody">${commonTitle(p,category)}<div class="specs">${specs||block('Информация','Дополнительные характеристики пока не указаны.',true)}</div></div></article>`;}
+function diningCard(p){let specs='';if(p.fabric)specs+=block('Ткань',`<p>${esc(p.fabric)}</p>`);if(p.frame)specs+=block('Каркас',`<p>${esc(p.frame)}</p>`);if(p.seat)specs+=block('Сиденье / спинка',`<p>${esc(p.seat)}${p.back?' / '+esc(p.back):''}</p>`);if(p.legs)specs+=block('Ножки',`<p>${esc(p.legs)}</p>`);if(p.top)specs+=block('Столешница',`<p>${esc(p.top)}</p>`);if(p.fill)specs+=block('Наполнение',`<p>${esc(p.fill)}</p>`);const dims=[...(p.sizes||[]),...sizeOnly(p.variants)];if(dims.length)specs+=block('Размеры и варианты',list([...new Set(dims)]));if(p.height)specs+=block('Высота',`<p>${esc(p.height)}</p>`);if(p.mechanism)specs+=block('Механизм',`<p>${esc(p.mechanism)}</p>`);if(p.load)specs+=block('Допустимая нагрузка',`<p>${esc(p.load)}</p>`);if(p.warranty)specs+=block('Гарантия',`<p>${esc(p.warranty)}</p>`);if(p.lead)specs+=block('Срок изготовления',`<p>${esc(p.lead)}</p>`);specs+=adminExtraBlocks(p);return `<article class="product" data-search="${esc(searchText(p))}" data-type="${esc(p.type)}" data-maker="${esc(p.maker)}">${photo('dining',p.names,p.image_url)}<div class="productbody">${commonTitle(p,'Обеденная мебель')}<div class="specs">${specs||block('Информация','Дополнительные характеристики пока не указаны.',true)}</div></div></article>`;}
+function bedroomCard(p){let specs='';if(p.sizes?.length)specs+=block('Размеры',list(p.sizes));if(p.materials)specs+=block('Материалы и комплектующие',`<p>${esc(p.materials)}</p>`,true);if(p.warranty)specs+=block('Гарантия',`<p>${esc(p.warranty)}</p>`);specs+=adminExtraBlocks(p);return `<article class="product" data-search="${esc(searchText(p))}">${photo('bedroom',p.names,p.image_url)}<div class="productbody">${commonTitle(p,'Гарнитур')}<div class="specs">${specs||block('Информация','Дополнительные характеристики пока не указаны.',true)}</div></div></article>`;}
+function sofaCard(p){let specs='';if(p.fabric)specs+=block('Ткань',`<p>${esc(p.fabric)}</p>`);if(p.frame)specs+=block('Каркас',`<p>${esc(p.frame)}</p>`);if(p.mechanism)specs+=block('Механизмы',`<p>${esc(p.mechanism)}</p>`,true);if(p.fill)specs+=block('Наполнение',`<p>${esc(p.fill)}</p>`,true);if(p.feature)specs+=block('Особенности',`<p>${esc(p.feature)}</p>`,true);const variants=sizeOnly(p.variants).concat(sizeOnly(p.parts));if(p.sizes?.length||variants.length)specs+=block('Размеры и варианты',list([...new Set([...(p.sizes||[]),...variants])]),true);if(p.warranty)specs+=block('Гарантия',`<p>${esc(p.warranty)}</p>`);if(p.lead)specs+=block('Срок изготовления',`<p>${esc(p.lead)}</p>`);specs+=adminExtraBlocks(p);return `<article class="product" data-search="${esc(searchText(p))}">${photo('sofas',p.names,p.image_url)}<div class="productbody">${commonTitle(p,'Диван')}<div class="specs">${specs||block('Информация','Дополнительные характеристики пока не указаны.',true)}</div></div></article>`;}
+function tvCard(p){let specs='';if(p.colors)specs+=block('Расцветки',`<p>${esc(p.colors)}</p>`);if(p.materials)specs+=block('Материалы',`<p>${esc(p.materials)}</p>`,true);if(p.top)specs+=block('Столешница',`<p>${esc(p.top)}</p>`);if(p.legs)specs+=block('Ножки / каркас',`<p>${esc(p.legs)}</p>`);if(p.frame)specs+=block('Каркас',`<p>${esc(p.frame)}</p>`);const dims=[...(p.sizes||[]),...sizeOnly(p.variants)];if(dims.length)specs+=block('Размеры',list([...new Set(dims)]));if(p.warranty)specs+=block('Гарантия',`<p>${esc(p.warranty)}</p>`);if(p.lead)specs+=block('Срок изготовления',`<p>${esc(p.lead)}</p>`);specs+=adminExtraBlocks(p);return `<article class="product" data-search="${esc(searchText(p))}">${photo('tv',p.names,p.image_url)}<div class="productbody">${commonTitle(p,'Мебель')}<div class="specs">${specs||block('Информация','Дополнительные характеристики пока не указаны.',true)}</div></div></article>`;}
+function searchText(p){return [p.names,p.maker,p.supplier,p.fabric,p.type,p.cover,p.frame,p.mechanism,p.platform,p.warranty,p.lead,p.load,p.materials,p.fill,p.feature,p.colors,p.top,p.composition?.join(' '),cleanNotes(p.notes).join(' '),p.sizes?.join(' '),p.legs,p.seat,p._adminDescription,JSON.stringify(p._adminExtra||{})].filter(Boolean).join(' ').toLowerCase();}
 
 // ==================== РЕНДЕР И НАВИГАЦИЯ ====================
 const cardsEl = document.getElementById('cards');
@@ -782,8 +793,47 @@ const makerFilter = document.getElementById('makerFilter');
 
 function matches(p,q){return !q||searchText(p).includes(q);}
 
+let managedProducts=[], managedCategories=[];
+function parseAdminValue(value){if(value===null||value===undefined)return {};if(typeof value==='object')return value;const raw=String(value).trim();if(!raw)return {};try{const parsed=JSON.parse(raw);return parsed&&typeof parsed==='object'?parsed:{description:raw};}catch{return {description:raw};}}
+function orderedAdminEntries(obj){const priority=['description','описание','размеры','размер','габариты','материалы','материал','каркас','основание','платформа','механизм','обивка','ткань','наполнение','комплектация','особенности','нагрузка','гарантия','срок изготовления','дополнительно'];const rank=k=>{const key=String(k).toLowerCase();const i=priority.indexOf(key);return i<0?priority.length:i;};return Object.entries(obj||{}).sort((a,b)=>rank(a[0])-rank(b[0]));}
+function managedCard(p){const rawSpecs=parseAdminValue(p.specifications);const rawData=parseAdminValue(p.data);const specs={...rawSpecs};const data={...rawData};const description=specs.description||specs['Описание']||specs['описание']||data.description||data['Описание']||data['описание'];for(const k of ['description','Описание','описание']){delete specs[k];delete data[k];}let blocks='';if(description)blocks+=block('Описание',formatAdminValue(description),true);for(const [key,value] of orderedAdminEntries(specs)){if(value===null||value===undefined||value==='')continue;blocks+=block(key,formatAdminValue(value),true);}let extra='';for(const [key,value] of orderedAdminEntries(data)){if(value===null||value===undefined||value==='')continue;extra+=block(key,formatAdminValue(value),true);}const image=p.image_url?`<div class="photo"><img src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy" style="object-fit:contain"><span style="display:none">Фото пока не добавлено</span></div>`:`<div class="photo"><span style="display:flex">Фото пока не добавлено</span></div>`;return `<article class="product" data-search="${esc([p.name,p.model,JSON.stringify(rawSpecs),JSON.stringify(rawData)].join(' ').toLowerCase())}">${image}<div class="productbody"><div class="producttitle"><div><h3>${esc(p.name||p.model||'Без названия')}</h3><div class="manufacturer">${esc(managedCategories.find(c=>c.id===p.category_id)?.name||p.category||'Категория не указана')}</div></div></div><div class="specs">${blocks}${extra}${!blocks&&!extra?block('Информация','Характеристики пока не указаны.',true):''}</div></div></article>`;}
+function applyManagedCatalogData(){
+ const arrays={beds:products,mattresses,dining,bedroom,sofas,tv};
+ const slugToArray={beds:'beds',mattresses:'mattresses',dining:'dining','dining-sets':'dining',bedroom:'bedroom','bedroom-sets':'bedroom',sofas:'sofas',tv:'tv','tv-stands':'tv'};
+ const categoryNameToSlug={
+  'Кровати':'beds','Матрасы':'mattresses','Обеденные комплекты':'dining',
+  'Обеденные группы':'dining','Спальные гарнитуры':'bedroom',
+  'Диваны':'sofas','ТВ-тумбы и столики':'tv','ТВ-тумбы':'tv'
+ };
+ const keyFor=(slug,name)=>`${slug}:${String(name||'').trim().toLowerCase()}`;
+ const newRows=[];
+ managedProducts.forEach(row=>{
+  const category=managedCategories.find(c=>c.id===row.category_id);
+  const slug=category?.slug||categoryNameToSlug[row.category]||'';
+  const target=arrays[slugToArray[slug]||slug]||[];
+  const legacyName=String(row.name||row.model||'').trim().toLowerCase();
+  // catalog_key остаётся неизменным после переименования товара и связывает
+  // запись Supabase с исходной статической карточкой.
+  const found=target.find(item=>row.catalog_key
+    ? keyFor(slug,item.names||item.name)===row.catalog_key
+    : String(item.names||item.name||'').trim().toLowerCase()===legacyName);
+  if(found){
+   const specs=parseAdminValue(row.specifications);const data=parseAdminValue(row.data);
+   const description=specs.description||specs['Описание']||specs['описание']||data.description||data['Описание']||data['описание'];
+   for(const k of ['description','Описание','описание']){delete specs[k];delete data[k];}
+   Object.assign(found,specs,data,{names:row.name||row.model,image_url:row.image_url||null,_dbProductId:row.id,_catalogKey:row.catalog_key||keyFor(slug,legacyName)});
+   if(description)found._adminDescription=String(description);
+   const extraData={...specs,...data};
+   for(const k of ['names','name','model','maker','supplier','type','sizes','standard','custom','fabric','frame','composition','cover','load','delivery','platform','mechanism','warranty','lead','other','seat','back','legs','top','fill','height','materials','feature','variants','parts','colors'])delete extraData[k];
+   found._adminExtra=extraData;
+  } else newRows.push(row);
+ });
+ managedProducts=newRows;
+}
+function renderManagedProducts(){const q=search.value.trim().toLowerCase(),cid=document.getElementById('managedCategory')?.value||'';const rows=managedProducts.filter(p=>(!cid||p.category_id===cid)&&(!q||[p.name,p.model,JSON.stringify(p.specifications),JSON.stringify(p.data)].join(' ').toLowerCase().includes(q)));document.getElementById('managedCards').innerHTML=rows.length?rows.map(managedCard).join(''):'<div class="empty">В этой категории пока нет добавленных товаров.</div>';document.getElementById('managedCount').textContent=`${rows.length} карточек`;}
 function render() {
   const q = search.value.trim().toLowerCase();
+  if(document.getElementById('managedCards'))renderManagedProducts();
 
   // Общий каталог: товары из всех категорий
   const allProducts = [
@@ -794,10 +844,11 @@ function render() {
     ...sofas.map(p => ({p, html: () => sofaCard(p)})),
     ...tv.map(p => ({p, html: () => tvCard(p)}))
   ].filter(item => matches(item.p, q));
-  document.getElementById('allCards').innerHTML = allProducts.length
-    ? allProducts.map(item => item.html()).join('')
+  const managedAll = managedProducts.filter(p => !q || [p.name,p.model,JSON.stringify(p.specifications),JSON.stringify(p.data)].join(' ').toLowerCase().includes(q));
+  document.getElementById('allCards').innerHTML = (allProducts.length || managedAll.length)
+    ? allProducts.map(item => item.html()).join('') + managedAll.map(managedCard).join('')
     : '<div class="empty">По вашему запросу товары не найдены.</div>';
-  document.getElementById('allCount').textContent = `${allProducts.length} карточек`;
+  document.getElementById('allCount').textContent = `${allProducts.length + managedAll.length} карточек`;
 
   // Кровати
   const bedList = products.filter(p => matches(p, q));
@@ -873,6 +924,7 @@ search.addEventListener('input',()=>{
 });
 typeFilter.addEventListener('change', render);
 makerFilter.addEventListener('change', render);
+document.getElementById('managedCategory').addEventListener('change',render);
 
 // Переключение светлой и тёмной темы
 const themeToggle=document.getElementById('themeToggle');
@@ -889,7 +941,42 @@ render();
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <script>
-(async()=>{const c=supabase.createClient(window.WOODLINE_SUPABASE_URL,window.WOODLINE_SUPABASE_ANON_KEY);const {data:{session}}=await c.auth.getSession();if(!session){location.replace('login.html');return;}const {data:p,error}=await c.from('profiles').select('is_active').eq('id',session.user.id).single();if(error||!p||p.is_active!==true){await c.auth.signOut();location.replace('login.html');return;}window.woodlineSupabase=c;})();
+(async function protectCatalog(){
+  const loginUrl = 'login.html';
+  try {
+    if (!window.supabase || !window.WOODLINE_SUPABASE_URL || !window.WOODLINE_SUPABASE_ANON_KEY) {
+      throw new Error('Не удалось загрузить настройки Supabase.');
+    }
+    const client = window.supabase.createClient(
+      window.WOODLINE_SUPABASE_URL,
+      window.WOODLINE_SUPABASE_ANON_KEY,
+      { auth: { storage: window.sessionStorage, persistSession: true, autoRefreshToken: true, detectSessionInUrl: false } }
+    );
+    const { data: { session }, error: sessionError } = await client.auth.getSession();
+    if (sessionError || !session) { location.replace(loginUrl); return; }
+    const { data: profile, error: profileError } = await client
+      .from('profiles').select('role,is_active').eq('id', session.user.id).single();
+    if (profileError || !profile || profile.is_active !== true) {
+      await client.auth.signOut(); location.replace(loginUrl); return;
+    }
+    window.woodlineSupabase = client;
+    window.woodlineProfile = profile;
+    if (profile.role === 'admin' || profile.role === 'owner') document.getElementById('adminNav').hidden = false;
+    const {data: catalogData,error: catalogError}=await client.functions.invoke('woodline-api',{body:{action:'list_catalog'}});
+    if(catalogError)throw catalogError;if(catalogData?.error)throw new Error(catalogData.error);
+    managedProducts=catalogData.products||[];managedCategories=catalogData.categories||[];
+    applyManagedCatalogData();
+    const managedSelect=document.getElementById('managedCategory');
+    managedSelect.innerHTML='<option value="">Все категории</option>'+managedCategories.map(c=>`<option value="${c.id}">${String(c.name).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}</option>`).join('');
+    render();
+    client.auth.onAuthStateChange((event) => {
+      if (event === 'SIGNED_OUT') location.replace(loginUrl);
+    });
+  } catch (error) {
+    console.error('Ошибка проверки доступа WOODLINE:', error);
+    location.replace(loginUrl);
+  }
+})();
 </script>
 </body>
 </html>
