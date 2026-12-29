@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="ru">
 <head>
@@ -47,8 +48,11 @@ button:disabled{opacity:.55;cursor:wait}
 .item strong{display:block}
 .item .actions{display:flex;gap:6px;flex-wrap:wrap}
 .item button{padding:7px 10px;font-size:12px}
-.option{border:1px solid var(--line);border-radius:9px;padding:10px;margin:8px 0}
-.option label{display:flex;gap:8px;align-items:flex-start}
+.option{border:1px solid var(--line);border-radius:9px;padding:12px;margin:10px 0}
+.option label{display:flex;gap:8px;align-items:center;cursor:pointer;font-weight:600}
+.option input[type=radio]{width:18px;height:18px;accent-color:var(--ok)}
+.option textarea{width:100%;min-height:90px;margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;resize:vertical}
+.option:has(input[type=radio]:checked){border-color:var(--ok);background:#edf8f1}
 .tablewrap{overflow:auto}
 table{width:100%;border-collapse:collapse;min-width:650px}
 th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -96,21 +100,9 @@ h2{font-size:18px;margin:0 0 12px}
 
 <section id="tab-questions" class="panel">
 
-<h2>Готовые тесты Woodline</h2>
-<p class="hint">
-Я подготовил 179 вопросов по характеристикам из каталога Woodline: кровати, матрасы, обеденные комплекты, диваны, ТВ-тумбы и спальные гарнитуры. В каждом вопросе четыре полных описания характеристик, один правильный ответ и пояснение. Вопросы сформированы по данным файла каталога; модель «Подушка Orto memory» не включена, потому что в источнике для неё нет характеристик, кроме типа изделия.
-</p>
-
-<div class="row" style="margin:12px 0">
-<button id="importPreparedTests">Загрузить готовые тесты</button>
-<span class="small muted">Сначала автоматически добавит недостающие товары, затем создаст вопросы. Уже имеющиеся вопросы не дублируются.</span>
-</div>
-
-<hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
-
 <h2>Конструктор тестов</h2>
 <p class="hint">
-Создавайте собственные вопросы для тестирования сотрудников. Выберите категорию и товар, сформулируйте вопрос, заполните ровно четыре варианта ответа и отметьте один правильный. Сохранённые вопросы попадут в тест соответствующей категории; при прохождении система случайным образом выбирает вопросы этой категории.
+Создавай собственные вопросы для тестирования сотрудников. Выбери категорию и товар, введи вопрос, заполни четыре варианта ответа и обязательно отметь один правильный. Вопросы попадут в тест соответствующей категории.
 </p>
 
 <div class="grid">
@@ -124,11 +116,11 @@ h2{font-size:18px;margin:0 0 12px}
 </div>
 <div class="field full">
 <label>Текст вопроса</label>
-<input id="qText" placeholder="Какие характеристики соответствуют модели…">
+<input id="qText" placeholder="Введи свой вопрос">
 </div>
 <div class="field full">
 <label>Пояснение после ответа (необязательно)</label>
-<textarea id="qExplanation"></textarea>
+<textarea id="qExplanation" placeholder="Почему этот ответ правильный?"></textarea>
 </div>
 </div>
 
@@ -145,16 +137,16 @@ h2{font-size:18px;margin:0 0 12px}
 <div id="questionList" class="list"></div>
 </section>
 
-<section id="tab-products" class="panel hidden">
+<section id="tab-products" class="panel">
 
 <h2>Товары, доступные для тестов</h2>
 <p class="hint">
-Товары связаны с вопросами через таблицу products. После импорта существующие модели можно редактировать прямо здесь — изменения отобразятся в карточках каталога. Новые модели автоматически появятся в общем каталоге и разделе «Новые товары». Характеристики можно вводить текстом или JSON.
+Товары связаны с вопросами через таблицу products. После импорта существующие модели можно редактировать прямо здесь. Характеристики можно вводить текстом или JSON.
 </p>
 
 <div class="row" style="margin:12px 0">
 <button id="importCatalog" class="light">Импортировать ассортимент из каталога</button>
-<span class="small muted">Добавит 180 моделей из текущего каталога без цен и скидок; уже существующие записи пропустит.</span>
+<span class="small muted">Добавит модели из текущего каталога без цен и скидок; уже существующие записи пропустит.</span>
 </div>
 
 <div class="grid">
@@ -174,7 +166,7 @@ h2{font-size:18px;margin:0 0 12px}
 Обивка и наполнение: …
 Механизм: …
 Гарантия: …"></textarea>
-<span class="small muted">Можно вводить обычным текстом по строкам или структурированный JSON. Обычный текст теперь также отображается в каталоге.</span>
+<span class="small muted">Можно вводить обычным текстом по строкам или структурированный JSON.</span>
 </div>
 <div class="field full">
 <label>Дополнительные характеристики в JSON (необязательно)</label>
@@ -421,11 +413,14 @@ function updateProductSelect() {
   $('qProduct').innerHTML = list.map(p =>
     `<option value="${p.id}">${esc(p.name || p.model || 'Без названия')}</option>`
   ).join('');
+
+  if (!list.length) {
+    $('qProduct').innerHTML = '<option value="">Нет товаров в этой категории</option>';
+  }
 }
 
 $('qCategory').onchange = updateProductSelect;
 
-/* ИСПРАВЛЕННАЯ ФУНКЦИЯ КАТЕГОРИЙ */
 function renderCategories() {
   $('categoryList').innerHTML = categories.map(c =>
     `<div class="item">
@@ -553,7 +548,6 @@ function clearProductForm() {
   $('productMode').textContent = '';
 }
 
-/* ИСПРАВЛЕННАЯ ФУНКЦИЯ ВОПРОСОВ */
 function renderQuestions() {
   $('questionList').innerHTML = questions.map(q => {
     const correct = (q.correct_answers || []).map(x => x.option_id);
@@ -719,18 +713,19 @@ function renderEmployees() {
   });
 }
 
-function optionFields(values = []) {
+/* СОЗДАНИЕ ЧЕТЫРЁХ ПОЛЕЙ ОТВЕТОВ */
+function optionFields(values = [], correctIndex = null) {
   $('options').innerHTML =
-    '<h3>Четыре полных варианта ответа</h3>' +
+    '<h3>Четыре варианта ответа</h3>' +
+    '<p class="hint">Введи каждый ответ самостоятельно. Отметь кружок рядом с правильным вариантом.</p>' +
     [0, 1, 2, 3].map(i =>
       `<div class="option">
         <label>
-          <input type="radio" name="correct" value="${i}" ${i === 0 ? 'checked' : ''}>
-          <b>Вариант ${i + 1} — правильный, если выбран</b>
+          <input type="radio" name="correct" value="${i}" ${correctIndex === i ? 'checked' : ''}>
+          <span>Вариант ${i + 1} — правильный ответ</span>
         </label>
         <textarea id="opt${i}"
-          placeholder="Полное описание характеристик товара…"
-          style="width:100%;min-height:90px;margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:8px">${esc(values[i] || '')}</textarea>
+          placeholder="Введи текст варианта ответа ${i + 1}…">${esc(values[i] || '')}</textarea>
       </div>`
     ).join('');
 }
@@ -753,48 +748,65 @@ function editQuestion(id) {
   updateProductSelect();
 
   $('qProduct').value = q.product_id;
-  $('qText').value = q.question_text;
+  $('qText').value = q.question_text || '';
   $('qExplanation').value = q.explanation || '';
 
   const opts = [...(q.answer_options || [])]
     .sort((a, b) => a.position - b.position);
 
-  optionFields([0, 1, 2, 3].map(i =>
-    opts[i]?.answer_text || ''
-  ));
-
   const ci = opts.findIndex(o =>
     (q.correct_answers || []).some(c => c.option_id === o.id)
   );
 
-  const radio = document.querySelector(
-    `input[name="correct"][value="${ci >= 0 ? ci : 0}"]`
+  optionFields(
+    [0, 1, 2, 3].map(i => opts[i]?.answer_text || ''),
+    ci >= 0 ? ci : null
   );
 
-  if (radio) radio.checked = true;
-
   $('saveQuestion').textContent = 'Сохранить изменения';
+
+  document.querySelector('[data-tab="questions"]').click();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+/* СОХРАНЕНИЕ ВОПРОСА И ОТВЕТОВ */
 $('saveQuestion').onclick = async () => {
+  const button = $('saveQuestion');
+
   try {
+    button.disabled = true;
+
+    const questionText = $('qText').value.trim();
+    const productId = $('qProduct').value;
+
+    if (!questionText) {
+      throw new Error('Сначала введи текст вопроса.');
+    }
+
+    if (!productId) {
+      throw new Error('Выбери товар или модель.');
+    }
+
     const opts = [0, 1, 2, 3].map(i =>
       $('opt' + i).value.trim()
     );
 
     if (opts.some(x => !x)) {
-      throw new Error('Заполните все четыре полных варианта ответа.');
+      throw new Error('Заполни все четыре варианта ответа.');
     }
 
-    const correct = Number(
-      document.querySelector('input[name="correct"]:checked')?.value ?? 0
-    );
+    const selected = document.querySelector('input[name="correct"]:checked');
+
+    if (!selected) {
+      throw new Error('Обязательно отметь один правильный вариант ответа.');
+    }
+
+    const correct = Number(selected.value);
 
     await api('save_question', {
       id: editingQuestion,
-      product_id: $('qProduct').value,
-      question_text: $('qText').value.trim(),
+      product_id: productId,
+      question_text: questionText,
       explanation: $('qExplanation').value.trim(),
       options: opts,
       correct_index: correct
@@ -802,125 +814,49 @@ $('saveQuestion').onclick = async () => {
 
     clearQuestion();
     await reloadAll();
-    msg('Вопрос сохранён.', 'ok');
+    msg('Вопрос и четыре варианта ответа сохранены.', 'ok');
 
   } catch (e) {
     msg(e.message, 'err');
+
+  } finally {
+    button.disabled = false;
   }
 };
 
 $('clearQuestion').onclick = clearQuestion;
 
-$('importPreparedTests').onclick = async () => {
-  const button = $('importPreparedTests');
-
+$('importCatalog').onclick = async () => {
   if (!confirm(
-    'Загрузить готовый банк тестов Woodline? Будут добавлены недостающие товары и до 179 вопросов. Существующие вопросы не будут дублироваться.'
+    'Импортировать модели из текущего каталога в базу тестирования? Существующие товары не будут дублироваться.'
   )) return;
 
   try {
-    button.disabled = true;
-    msg('Шаг 1 из 3: проверяем и импортируем каталог…');
+    $('importCatalog').disabled = true;
 
-    const catalogResponse = await fetch('catalog-import.json');
+    const r = await fetch('catalog-import.json');
 
-    if (!catalogResponse.ok) {
-      throw new Error('Не удалось загрузить catalog-import.json.');
+    if (!r.ok) {
+      throw new Error('Не удалось загрузить файл ассортимента.');
     }
 
-    const catalogRows = await catalogResponse.json();
-    const catalogResult = await api('import_catalog', {
-      products: catalogRows
+    const importedProducts = await r.json();
+    const result = await api('import_catalog', {
+      products: importedProducts
     });
 
     await reloadAll();
 
-    msg('Шаг 2 из 3: загружаем подготовленные вопросы…');
-
-    const bankResponse = await fetch('prepared-tests.json');
-
-    if (!bankResponse.ok) {
-      throw new Error('Не удалось загрузить prepared-tests.json.');
-    }
-
-    const bank = await bankResponse.json();
-
-    const existingProductIds = new Set(
-      questions.map(q => q.product_id)
-    );
-
-    const productMap = new Map(
-      products.map(p => [
-        `${categories.find(c => c.id === p.category_id)?.name || p.category}|${p.name || p.model}`,
-        p.id
-      ])
-    );
-
-    const pending = [];
-    let missing = 0;
-    let alreadyExists = 0;
-
-    for (const item of bank) {
-      const productId = productMap.get(
-        `${item.category_name}|${item.product_name}`
-      );
-
-      if (!productId) {
-        missing++;
-        continue;
-      }
-
-      if (existingProductIds.has(productId)) {
-        alreadyExists++;
-        continue;
-      }
-
-      pending.push({
-        ...item,
-        product_id: productId
-      });
-    }
-
-    let created = 0;
-    const batchSize = 4;
-
-    for (let i = 0; i < pending.length; i += batchSize) {
-      await Promise.all(
-        pending.slice(i, i + batchSize).map(item =>
-          api('save_question', {
-            product_id: item.product_id,
-            question_text: item.question_text,
-            explanation: item.explanation,
-            options: item.options,
-            correct_index: item.correct_index
-          })
-        )
-      );
-
-      created += Math.min(batchSize, pending.length - i);
-
-      msg(
-        `Шаг 2 из 3: создано ${created} из ${pending.length} вопросов…`
-      );
-    }
-
-    msg('Шаг 3 из 3: обновляем список тестов…');
-    await reloadAll();
-
     msg(
-      `Готово. Создано вопросов: ${created}. Уже были вопросы: ${alreadyExists}. Не найдены товары: ${missing}. Импортировано товаров: ${catalogResult.imported}, уже существовало: ${catalogResult.skipped}.`,
+      `Импорт завершён: добавлено ${result.imported}, пропущено ${result.skipped}.`,
       'ok'
     );
 
   } catch (e) {
-    msg(
-      'Загрузка остановлена: ' + e.message +
-      ' Обновите страницу и нажмите кнопку ещё раз — уже созданные вопросы будут пропущены.',
-      'err'
-    );
+    msg(e.message, 'err');
 
   } finally {
-    button.disabled = false;
+    $('importCatalog').disabled = false;
   }
 };
 
@@ -1073,40 +1009,6 @@ $('saveProduct').onclick = async () => {
 
   } finally {
     button.disabled = false;
-  }
-};
-
-$('importCatalog').onclick = async () => {
-  if (!confirm(
-    'Импортировать модели из текущего каталога в базу тестирования? Существующие товары не будут дублироваться.'
-  )) return;
-
-  try {
-    $('importCatalog').disabled = true;
-
-    const r = await fetch('catalog-import.json');
-
-    if (!r.ok) {
-      throw new Error('Не удалось загрузить файл ассортимента.');
-    }
-
-    const importedProducts = await r.json();
-    const result = await api('import_catalog', {
-      products: importedProducts
-    });
-
-    await reloadAll();
-
-    msg(
-      `Импорт завершён: добавлено ${result.imported}, пропущено ${result.skipped}.`,
-      'ok'
-    );
-
-  } catch (e) {
-    msg(e.message, 'err');
-
-  } finally {
-    $('importCatalog').disabled = false;
   }
 };
 
@@ -1288,6 +1190,8 @@ document.querySelectorAll('[data-tab]').forEach(b => {
   };
 });
 
+/* СНАЧАЛА ПОКАЗЫВАЕМ ПОЛЯ ОТВЕТОВ, ПОТОМ ЗАПУСКАЕМ АДМИН-ПАНЕЛЬ */
+optionFields();
 init();
 </script>
 </body>
