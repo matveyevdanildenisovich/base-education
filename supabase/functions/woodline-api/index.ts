@@ -212,6 +212,7 @@ Deno.serve(async (req) => {
       if (catsErr) throw catsErr;
       const categoryMap = new Map((existingCats || []).map((c: any) => [c.name, c.id]));
       const categorySlugMap = new Map((existingCats || []).map((c: any) => [c.name, c.slug]));
+
       for (const row of rows) {
         if (!categoryMap.has(row.category_name)) {
           const { data: created, error } = await db.from("categories").insert({
@@ -222,22 +223,29 @@ Deno.serve(async (req) => {
           categorySlugMap.set(row.category_name, row.category_slug);
         }
       }
+
       const { data: existingProducts, error: productsErr } = await db.from("products")
         .select("id,name,category_id,catalog_key");
       if (productsErr) throw productsErr;
+
       const existingKeys = new Set((existingProducts || []).map((p: any) => `${p.category_id}|${p.name}`));
       const existingCatalogKeys = new Set((existingProducts || []).map((p: any) => p.catalog_key).filter(Boolean));
+
       const inserts = rows.filter((r: any) =>
         !existingKeys.has(`${categoryMap.get(r.category_name)}|${r.name}`) &&
         !existingCatalogKeys.has(`${categorySlugMap.get(r.category_name) || r.category_slug}:${String(r.name || '').trim().toLowerCase()}`)
       )
         .map((r: any) => ({
-          category_id: categoryMap.get(r.category_name), category: r.category_name,
+          category_id: categoryMap.get(r.category_name),
+          category: r.category_name,
           catalog_key: `${categorySlugMap.get(r.category_name) || r.category_slug}:${String(r.name || '').trim().toLowerCase()}`,
-          name: r.name, model: r.name, specifications: r.specifications || {},
-          data: r.data || {}, is_active: true, created_at: new Date().toISOString()
+          name: r.name,
+          model: r.name,
+          specifications: r.specifications || {},
+          data: r.data || {},
+          is_active: true,
+          created_at: new Date().toISOString()
         }));
-      for (let i = 0; i < inserts.length; i += 50) {
         const { error } = await db.from("products").insert(inserts.slice(i, i + 50));
         if (error) throw error;
       }
@@ -266,21 +274,23 @@ Deno.serve(async (req) => {
         category_id: body.category_id, category: cat.name, name: String(body.name || "").trim(),
         model: String(body.name || "").trim(), specifications: body.specifications ?? {},
         data: body.data ?? {}, image_url: body.image_url ?? null, is_active: true,
+      const { data: cat, error: catErr } = await db.from("categories").select("name,slug").eq("id", body.category_id).single();
+      if (catErr) throw catErr;
+
+      const row: any = {
+        category_id: body.category_id,
+        category: cat.name,
+        name: String(body.name || "").trim(),
+        model: String(body.name || "").trim(),
+        specifications: body.specifications ?? {},
+        data: body.data ?? {},
+        image_url: body.image_url ?? null,
+        is_active: true,
         ...(!body.id ? {
           catalog_key: `${cat.slug || 'products'}:${String(body.name || '').trim().toLowerCase()}`,
           created_at: new Date().toISOString()
         } : { updated_at: new Date().toISOString() })
       };
-      if (!row.name) throw new Error("Название товара обязательно.");
-      const query = body.id ? db.from("products").update(row).eq("id", body.id) : db.from("products").insert(row);
-      const { data, error } = await query.select().single();
-      if (error) throw error;
-      return json({ product: data });
-    }
-
-    if (action === "delete_product") {
-      const { error } = await db.from("products").delete().eq("id", body.id);
-      if (error) throw error;
       return json({ success: true });
     }
 

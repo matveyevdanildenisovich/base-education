@@ -1,3 +1,4 @@
+
 WOODLINE — исправление карточек каталога, фотографий и конструктора тестов
 
 Что изменено в этой сборке
@@ -55,3 +56,4 @@ npx supabase functions deploy woodline-api
 
 БЕЗОПАСНОСТЬ
 Не вставляйте SUPABASE_SERVICE_ROLE_KEY в config.js, HTML или другие файлы сайта. Не отключайте JWT verification для woodline-api.
+

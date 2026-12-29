@@ -799,35 +799,78 @@ function orderedAdminEntries(obj){const priority=['description','описани�
 function managedCard(p){const rawSpecs=parseAdminValue(p.specifications);const rawData=parseAdminValue(p.data);const specs={...rawSpecs};const data={...rawData};const description=specs.description||specs['Описание']||specs['описание']||data.description||data['Описание']||data['описание'];for(const k of ['description','Описание','описание']){delete specs[k];delete data[k];}let blocks='';if(description)blocks+=block('Описание',formatAdminValue(description),true);for(const [key,value] of orderedAdminEntries(specs)){if(value===null||value===undefined||value==='')continue;blocks+=block(key,formatAdminValue(value),true);}let extra='';for(const [key,value] of orderedAdminEntries(data)){if(value===null||value===undefined||value==='')continue;extra+=block(key,formatAdminValue(value),true);}const image=p.image_url?`<div class="photo"><img src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy" style="object-fit:contain"><span style="display:none">Фото пока не добавлено</span></div>`:`<div class="photo"><span style="display:flex">Фото пока не добавлено</span></div>`;return `<article class="product" data-search="${esc([p.name,p.model,JSON.stringify(rawSpecs),JSON.stringify(rawData)].join(' ').toLowerCase())}">${image}<div class="productbody"><div class="producttitle"><div><h3>${esc(p.name||p.model||'Без названия')}</h3><div class="manufacturer">${esc(managedCategories.find(c=>c.id===p.category_id)?.name||p.category||'Категория не указана')}</div></div></div><div class="specs">${blocks}${extra}${!blocks&&!extra?block('Информация','Характеристики пока не указаны.',true):''}</div></div></article>`;}
 function applyManagedCatalogData(){
  const arrays={beds:products,mattresses,dining,bedroom,sofas,tv};
- const slugToArray={beds:'beds',mattresses:'mattresses',dining:'dining','dining-sets':'dining',bedroom:'bedroom','bedroom-sets':'bedroom',sofas:'sofas',tv:'tv','tv-stands':'tv'};
+ const slugToArray={
+  beds:'beds',
+  mattresses:'mattresses',
+  dining:'dining',
+  'dining-sets':'dining',
+  bedroom:'bedroom',
+  'bedroom-sets':'bedroom',
+  sofas:'sofas',
+  tv:'tv',
+  'tv-stands':'tv'
+ };
  const categoryNameToSlug={
-  'Кровати':'beds','Матрасы':'mattresses','Обеденные комплекты':'dining',
-  'Обеденные группы':'dining','Спальные гарнитуры':'bedroom',
-  'Диваны':'sofas','ТВ-тумбы и столики':'tv','ТВ-тумбы':'tv'
+  'Кровати':'beds',
+  'Матрасы':'mattresses',
+  'Обеденные комплекты':'dining',
+  'Обеденные группы':'dining',
+  'Спальные гарнитуры':'bedroom',
+  'Диваны':'sofas',
+  'ТВ-тумбы и столики':'tv',
+  'ТВ-тумбы':'tv'
  };
  const keyFor=(slug,name)=>`${slug}:${String(name||'').trim().toLowerCase()}`;
  const newRows=[];
+
  managedProducts.forEach(row=>{
   const category=managedCategories.find(c=>c.id===row.category_id);
   const slug=category?.slug||categoryNameToSlug[row.category]||'';
   const target=arrays[slugToArray[slug]||slug]||[];
   const legacyName=String(row.name||row.model||'').trim().toLowerCase();
-  // catalog_key остаётся неизменным после переименования товара и связывает
-  // запись Supabase с исходной статической карточкой.
+
+  // catalog_key сохраняет связь с карточкой даже после переименования товара.
   const found=target.find(item=>row.catalog_key
     ? keyFor(slug,item.names||item.name)===row.catalog_key
     : String(item.names||item.name||'').trim().toLowerCase()===legacyName);
+
   if(found){
-   const specs=parseAdminValue(row.specifications);const data=parseAdminValue(row.data);
+   const specs=parseAdminValue(row.specifications);
+   const data=parseAdminValue(row.data);
    const description=specs.description||specs['Описание']||specs['описание']||data.description||data['Описание']||data['описание'];
-   for(const k of ['description','Описание','описание']){delete specs[k];delete data[k];}
-   Object.assign(found,specs,data,{names:row.name||row.model,image_url:row.image_url||null,_dbProductId:row.id,_catalogKey:row.catalog_key||keyFor(slug,legacyName)});
+
+   for(const k of ['description','Описание','описание']){
+    delete specs[k];
+    delete data[k];
+   }
+
+   Object.assign(found,specs,data,{
+    names:row.name||row.model,
+    image_url:row.image_url||null,
+    _dbProductId:row.id,
+    _catalogKey:row.catalog_key||keyFor(slug,legacyName)
+   });
+
    if(description)found._adminDescription=String(description);
+
    const extraData={...specs,...data};
-   for(const k of ['names','name','model','maker','supplier','type','sizes','standard','custom','fabric','frame','composition','cover','load','delivery','platform','mechanism','warranty','lead','other','seat','back','legs','top','fill','height','materials','feature','variants','parts','colors'])delete extraData[k];
+
+   for(const k of [
+    'names','name','model','maker','supplier','type','sizes',
+    'standard','custom','fabric','frame','composition','cover',
+    'load','delivery','platform','mechanism','warranty','lead',
+    'other','seat','back','legs','top','fill','height','materials',
+    'feature','variants','parts','colors'
+   ]){
+    delete extraData[k];
+   }
+
    found._adminExtra=extraData;
-  } else newRows.push(row);
+  } else {
+   newRows.push(row);
+  }
  });
+
  managedProducts=newRows;
 }
 function renderManagedProducts(){const q=search.value.trim().toLowerCase(),cid=document.getElementById('managedCategory')?.value||'';const rows=managedProducts.filter(p=>(!cid||p.category_id===cid)&&(!q||[p.name,p.model,JSON.stringify(p.specifications),JSON.stringify(p.data)].join(' ').toLowerCase().includes(q)));document.getElementById('managedCards').innerHTML=rows.length?rows.map(managedCard).join(''):'<div class="empty">В этой категории пока нет добавленных товаров.</div>';document.getElementById('managedCount').textContent=`${rows.length} карточек`;}
