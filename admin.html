@@ -133,7 +133,11 @@ h2{font-size:18px;margin:0 0 12px}
 
 <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
 
+<div class="row" style="justify-content:space-between;align-items:center;margin-top:20px">
 <h2>Существующие вопросы</h2>
+<button id="deleteAllQuestions" class="danger" type="button">Удалить все вопросы</button>
+</div>
+<p class="small muted">Вопросы перестанут использоваться в новых тестах. История прохождений и сохранённые ответы сотрудников останутся.</p>
 <div id="questionList" class="list"></div>
 </section>
 
@@ -373,6 +377,7 @@ async function reloadAll() {
       db.from('products').select('*').order('name'),
       db.from('questions')
         .select('*, answer_options(*), correct_answers(option_id), products(name,category,category_id)')
+        .eq('is_active', true)
         .order('created_at', { ascending: false })
     ]);
 
@@ -825,6 +830,34 @@ $('saveQuestion').onclick = async () => {
 };
 
 $('clearQuestion').onclick = clearQuestion;
+
+// Массовое отключение вопросов без удаления истории тестирования.
+$('deleteAllQuestions').onclick = async () => {
+  const button = $('deleteAllQuestions');
+
+  if (!questions.length) {
+    msg('Активных вопросов нет.', 'err');
+    return;
+  }
+
+  if (!confirm(
+    `Убрать все ${questions.length} активных вопросов из будущих тестов?\n\n` +
+    'История прохождений и ответы сотрудников сохранятся.'
+  )) return;
+
+  try {
+    button.disabled = true;
+    msg('Убираем вопросы из будущих тестов…');
+    const result = await api('archive_all_questions');
+    await reloadAll();
+    clearQuestion();
+    msg(`Готово. Убрано вопросов: ${Number(result.archived || 0)}. История тестов сохранена.`, 'ok');
+  } catch (e) {
+    msg('Не удалось убрать вопросы: ' + e.message, 'err');
+  } finally {
+    button.disabled = false;
+  }
+};
 
 $('importCatalog').onclick = async () => {
   if (!confirm(
